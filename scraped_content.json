@@ -1,0 +1,258 @@
+{
+  "nav": [
+    {
+      "text": "Home",
+      "href": "#home"
+    },
+    {
+      "text": "About",
+      "href": "#about"
+    },
+    {
+      "text": "Stack",
+      "href": "#stack"
+    },
+    {
+      "text": "Services",
+      "href": "#services"
+    },
+    {
+      "text": "Projects",
+      "href": "#projects"
+    },
+    {
+      "text": "Contact",
+      "href": "#contact"
+    },
+    {
+      "text": "Sign Up\nSign Up",
+      "href": "./sign-up"
+    }
+  ],
+  "hero": {
+    "ticker": [
+      "LARRY BRONX",
+      "LARRY BRONX",
+      "LARRY BRONX",
+      "LARRY BRONX"
+    ],
+    "title": "UX/UI Expertise",
+    "introBadge": "Hi, I'm Larry!",
+    "clientsBadge": "80+ Happy Clients",
+    "cta": "Let's Work Together!",
+    "stampText": "✦ SCROLL DOWN ✦ AND KNOW ME BETTER"
+  },
+  "about": {
+    "title": "About Me",
+    "cards": [
+      {
+        "num": "01",
+        "heading": "Crafting digital experiences with purpose",
+        "body": "Greetings! I'm Larry, and I navigate the exciting world of web design, where every pixel serves a purpose. Combining a deep understanding of user experience with a knack for transforming ideas into visually stunning interfaces, I approach each project with a burning passion to craft something truly memorable."
+      },
+      {
+        "num": "02",
+        "heading": "Design thinking backed by execution",
+        "body": "My mission is to create websites and digital products that not only look incredible, but solve real business problems. By focusing on micro-interactions, spatial design, and responsive systems, I help companies turn casual visitors into loyal brand advocates."
+      },
+      {
+        "num": "03",
+        "heading": "From initial concept to production launch",
+        "body": "Over the past 6+ years, I've had the privilege of partnering with 80+ forward-thinking founders, funded startups, and global agencies to design flagship websites, mobile apps, and scalable design systems that drive measurable commercial results."
+      }
+    ]
+  },
+  "testimonials": [
+    {
+      "quote": "Larry’s design transformed our website! It’s not just gorgeous, but it’s incredibly user-friendly too. We’ve seen a huge jump in leads since launch, and customers love the easy navigation. Larry truly exceeded our expectations!",
+      "name": "Sarah Jones",
+      "role": "Marketing Manager, Green Earth Solar"
+    },
+    {
+      "quote": "Working with Larry was a game-changer for TechNova. He took our complex product and distilled it into an intuitive, visually stunning interface. His attention to detail in motion and spatial layout is world-class.",
+      "name": "David Lee",
+      "role": "CEO, TechNova Solutions"
+    },
+    {
+      "quote": "From our first strategy session to the final Framer launch, Larry was proactive, creative, and remarkably fast. Our conversion rates increased by 180% within two weeks of going live.",
+      "name": "Emily Watson",
+      "role": "Product Director, Lumina Labs"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Framer",
+      "role": "Design & Live Web Publishing",
+      "desc": "Framer is where I design and launch most websites. I build responsive, animated pages visually and publish them in one click, with no hand-off to a developer.",
+      "color": "#6670FF"
+    },
+    {
+      "name": "FramerAuth",
+      "role": "Membership & Gatekeeper",
+      "desc": "FramerAuth adds real sign-in to Framer sites. I use it to gate pages, manage member accounts and personalize content, turning a marketing site into a web app.",
+      "color": "#F94706"
+    },
+    {
+      "name": "Figma",
+      "role": "UI/UX & Design Systems",
+      "desc": "Where every interface begins. I architect scalable component libraries, interactive prototypes, and tokenized design systems before building.",
+      "color": "#00CC99"
+    },
+    {
+      "name": "React & Next.js",
+      "role": "Frontend Architecture",
+      "desc": "For complex web applications requiring custom state machines, API integrations, and bespoke WebGL pipelines.",
+      "color": "#66FFD9"
+    },
+    {
+      "name": "Spline & Cinema 4D",
+      "role": "3D Spatial Primitives",
+      "desc": "Crafting lightweight, interactive 3D assets, glassmorphic shaders, and kinetic scene physics.",
+      "color": "#FACC15"
+    },
+    {
+      "name": "GSAP & Motion",
+      "role": "Choreography Engine",
+      "desc": "Powering physics-based scroll triggers, smooth continuous marquees, and multi-axis spatial transitions.",
+      "color": "#9333EA"
+    }
+  ],
+  "services": [
+    {
+      "id": "01",
+      "title": "Website Design & Development",
+      "tagline": "Turn visitors into customers with high-converting digital flagships.",
+      "desc": "Transform your vision into reality. This service encompasses crafting beautiful and user-friendly websites that not only captivate visitors but also guide them towards specific actions, whether it's making a purchase, signing up for a newsletter, or contacting you for more information.",
+      "deliverables": [
+        "Custom Responsive Layouts",
+        "Interactive Motion & Animations",
+        "SEO & Performance Optimization",
+        "One-Click CMS Publishing",
+        "Mobile-First Architecture"
+      ],
+      "color": "#F94706"
+    },
+    {
+      "id": "02",
+      "title": "Brand Identity & Strategy",
+      "tagline": "Carve out an unmistakable identity in competitive markets.",
+      "desc": "A powerful brand is more than just a logo. I help forward-thinking companies establish cohesive visual languages, typography pairings, color systems, and brand guidelines that resonate deeply with their target audience.",
+      "deliverables": [
+        "Visual Identity System",
+        "Typography & Color Architecture",
+        "Iconography & Asset Libraries",
+        "Digital Brand Guidelines",
+        "Social Media & Marketing Kits"
+      ],
+      "color": "#6670FF"
+    },
+    {
+      "id": "03",
+      "title": "UI/UX & Product Design",
+      "tagline": "Intuitive product systems engineered for high-frequency user engagement.",
+      "desc": "From early wireframes and user flow mapping to high-fidelity clickable prototypes and production design systems, I design mobile and web apps that feel natural, delightful, and effortless to navigate.",
+      "deliverables": [
+        "User Journey Mapping",
+        "Wireframing & Prototyping",
+        "Design System Architecture",
+        "Usability Testing & Iteration",
+        "Developer Handoff Specs"
+      ],
+      "color": "#00CC99"
+    },
+    {
+      "id": "04",
+      "title": "Motion & Interaction Design",
+      "tagline": "Elevate your digital presence with cinematic physics and micro-delights.",
+      "desc": "Static websites are easily forgotten. By infusing interfaces with purposeful kinetic typography, scroll-linked spatial depth, and responsive cursor interactions, I turn ordinary browsing into an immersive brand experience.",
+      "deliverables": [
+        "ScrollTrigger Sequences",
+        "3D WebGL Interactions",
+        "Micro-Interactions & Hover States",
+        "Custom Video & Kinetic Assets",
+        "Smooth Touch Physics"
+      ],
+      "color": "#FACC15"
+    }
+  ],
+  "pricing": [
+    {
+      "name": "Essential Plan",
+      "badge": "STARTER",
+      "subtitle": "Perfect for simple websites, blogs, or high-converting landing pages",
+      "price": "$750",
+      "period": "/month",
+      "features": [
+        "Website Design & Development (up to 5 pages)",
+        "Mobile-responsive adaptive layout",
+        "Custom 3D element integration",
+        "Basic SEO optimization & meta setup",
+        "Contact form & analytics integration",
+        "Bi-weekly content updates & maintenance",
+        "Dedicated Slack support"
+      ],
+      "cta": "Purchase Plan",
+      "highlighted": false
+    },
+    {
+      "name": "Pro Scale Plan",
+      "badge": "MOST POPULAR",
+      "subtitle": "For ambitious tech startups and brands needing continuous high-velocity design",
+      "price": "$1,850",
+      "period": "/month",
+      "features": [
+        "Complete Web Application & Product UI/UX",
+        "Unlimited page architecture & Framer CMS",
+        "Custom 3D shaders & GSAP kinetic motion",
+        "Advanced SEO, OpenGraph & performance tuning",
+        "FramerAuth & member gating integration",
+        "Weekly design sprints & real-time iterations",
+        "Direct priority communication & 24/7 turnaround"
+      ],
+      "cta": "Start Pro Plan",
+      "highlighted": true
+    }
+  ],
+  "projects": [
+    {
+      "title": "Vespr",
+      "category": "Web Design",
+      "tag": "Portfolio Framer Template",
+      "desc": "An ultra-minimalist, typography-driven portfolio template built for senior product designers and creative directors.",
+      "liveUrl": "https://vespr.framer.website",
+      "color": "#6670FF"
+    },
+    {
+      "title": "Tektura",
+      "category": "Web Design",
+      "tag": "Architecture Agency",
+      "desc": "A bold, monochromatic digital platform celebrating modernist brutalism and architectural spatial geometry.",
+      "liveUrl": "https://tektura.framer.website",
+      "color": "#F94706"
+    },
+    {
+      "title": "Reelio",
+      "category": "Web Design",
+      "tag": "Photography & Film Studio",
+      "desc": "Immersive cinematic video player portfolios with full-screen theater modes and buttery smooth scroll transitions.",
+      "liveUrl": "https://reelio.framer.website",
+      "color": "#00CC99"
+    },
+    {
+      "title": "Vitalo",
+      "category": "Web Design",
+      "tag": "Personal Training & Health",
+      "desc": "Energetic neon aesthetics, client transformation calculators, and membership checkout funnels.",
+      "liveUrl": "https://vitalo.framer.website",
+      "color": "#FACC15"
+    },
+    {
+      "title": "Artikle",
+      "category": "Web Design",
+      "tag": "Membership Publication",
+      "desc": "Editorial magazine framework featuring paywalled chapters, audio article players, and author directories.",
+      "liveUrl": "https://artikle.framer.website",
+      "color": "#9333EA"
+    }
+  ]
+}

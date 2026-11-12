@@ -1,0 +1,192 @@
+.testimonials-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--surface-white);
+  padding: 120px 0 140px 0;
+}
+
+.testimonials-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 64px auto;
+}
+
+.testimonials-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  margin: 16px 0 12px 0;
+}
+
+.testimonials-subtitle {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.testimonial-card {
+  background: var(--canvas-base);
+  border: 1px solid var(--border-card);
+  border-radius: 28px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.avatar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.testimonial-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #FFF;
+  border: 2px solid var(--border-subtle);
+  object-fit: cover;
+}
+
+.client-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.client-role {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 2px;
+}
+
+.stars-row {
+  display: flex;
+  gap: 3px;
+}
+
+.testimonial-quote {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.65;
+  color: #222222;
+  font-style: italic;
+  margin-bottom: 32px;
+}
+
+.testimonial-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 20px;
+}
+
+.metric-pill {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #008765;
+  background: rgba(0, 204, 153, 0.12);
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+
+.verified-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* View More Feedback Pill Button (Matching About & Hero pill styling) */
+.testimonials-cta-container {
+  margin-top: 48px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+.testimonials-more-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  border: 2px solid #E4E7F4;
+  border-radius: 9999px;
+  padding: 14px 32px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: #0A0A0A;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.testimonials-more-pill:hover {
+  background-color: #FFFFFF;
+  border-color: #D3D8EE;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.more-label {
+  transition: transform 0.3s ease;
+}
+
+.more-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 36px;
+  background-color: #0A0A0A;
+  border-radius: 50%;
+  margin-left: 0;
+  opacity: 0;
+  transform: scale(0.4) translateX(10px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.more-icon-circle.visible {
+  width: 36px;
+  margin-left: 12px;
+  opacity: 1;
+  transform: scale(1) translateX(0);
+}
+
+@media (max-width: 990px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

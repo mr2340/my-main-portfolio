@@ -1,0 +1,171 @@
+/* Clean, Modern, Still Stack Grid Matching Cohesion's Editorial Look */
+
+.stack-viewport-section {
+  position: relative;
+  width: 100%;
+  background-color: #FFFFFF;
+  padding: 130px 24px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stack-section-header {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 56px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-kicker {
+  font-family: var(--font-display, -apple-system, sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent-primary, #7546D8);
+  text-transform: uppercase;
+}
+
+.stack-section-title {
+  font-family: var(--font-display, -apple-system, sans-serif);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  color: #111111;
+  margin: 0;
+}
+
+/* Background Rotating 3D Object */
+.stack-3d-backdrop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stack-center-toy.rotating-cube {
+  width: clamp(260px, 32vw, 420px);
+  filter: drop-shadow(0 25px 60px rgba(0, 0, 0, 0.12));
+  opacity: 0.8;
+  animation: rotateBackdrop 28s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes rotateBackdrop {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 3-Column Bento Grid */
+.stack-bento-grid {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* Solid Non-Flipping Cards (Completely Still) */
+.stack-solid-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 230px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Subtle, standard tactile hover (no perpetual floating) */
+.stack-solid-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.07);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.stack-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.stack-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #F8F9FA;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stack-card-role {
+  font-family: var(--font-display, -apple-system, sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #888888;
+}
+
+.stack-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-card-title {
+  font-family: var(--font-display, -apple-system, sans-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.4px;
+  margin: 0;
+}
+
+.stack-card-desc {
+  font-family: var(--font-body, -apple-system, sans-serif);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #555555;
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .stack-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 580px) {
+  .stack-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .stack-solid-card {
+    min-height: auto;
+    padding: 24px 20px;
+  }
+}

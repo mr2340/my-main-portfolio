@@ -1,0 +1,140 @@
+/* Footer Section matching exact Cohesion video layout */
+
+.footer-exact-container {
+  position: relative;
+  width: 100%;
+  background-color: #FFFFFF;
+  padding: 120px 24px 40px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.footer-exact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 120px auto;
+}
+
+.footer-quad-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-col-header {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #000000;
+  margin: 0;
+}
+
+.footer-items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-link-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.footer-nav-anchor {
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: #444444;
+  transition: color 0.2s ease;
+}
+
+.footer-nav-anchor:hover {
+  color: #000000;
+}
+
+/* Floating Purple "Open" Pill Badge on Hover */
+.footer-open-pill {
+  position: absolute;
+  left: 100%;
+  margin-left: 10px;
+  background-color: var(--accent-primary, #7546D8);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: openPillFade 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(117, 70, 216, 0.35);
+  z-index: 10;
+}
+
+@keyframes openPillFade {
+  0% { transform: scale(0.8) translateX(-4px); opacity: 0; }
+  100% { transform: scale(1) translateX(0); opacity: 1; }
+}
+
+/* Monumental Brand Watermark */
+.footer-giant-brand-row {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.footer-monumental-text {
+  font-family: var(--font-display);
+  font-size: clamp(80px, 16vw, 240px);
+  font-weight: 900;
+  letter-spacing: -6px;
+  color: #000000;
+  line-height: 0.85;
+  margin: 0;
+  text-align: center;
+  user-select: none;
+}
+
+/* Sub-footer Copyright */
+.footer-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: #666666;
+}
+
+.footer-credit-author a {
+  color: #000000;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .footer-exact-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-exact-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-bottom-bar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+}
