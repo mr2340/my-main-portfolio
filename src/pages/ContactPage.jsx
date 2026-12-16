@@ -8,34 +8,27 @@ export default function ContactPage() {
   usePageMeta('Contact', `Contact ${site.name} about a project, a role, design work or training.`);
   return (
     <>
-      <PageHeader
-        kicker="CONTACT"
-        title="Let’s talk"
-        intro="A project, a role, a design brief or a training request. I reply by email."
-        toy="/images/purple_cube_10.png"
-      />
-      <section className="page-section">
-        <div className="page-section-inner contact-layout">
+      <PageHeader title="Contact Me" intro="A project, a role, a design brief or a training request. I reply by email." />
+      <section className="page-band">
+        <div className="gh-sheet page-sheet contact-layout">
           <div className="contact-details">
             <div>
-              <span className="page-kicker">EMAIL</span>
+              <h3 className="footer-col-title">Email</h3>
               <a className="contact-big-link" href={`mailto:${site.email}`}>{site.email}</a>
             </div>
             <div>
-              <span className="page-kicker">BASED IN</span>
+              <h3 className="footer-col-title">Based in</h3>
               <p className="contact-detail-text">{site.location}</p>
             </div>
             <div>
-              <span className="page-kicker">PROFILES</span>
+              <h3 className="footer-col-title">Social</h3>
               <ul className="contact-socials">
-                {site.socials.map((s) => (
-                  <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>
-                ))}
+                {site.socials.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
               </ul>
             </div>
           </div>
-          <div className="contact-form-card">
-            <ContactForm />
+          <div className="gh-frame contact-form-frame">
+            <div className="gh-frame-inner contact-form-inner"><ContactForm /></div>
           </div>
         </div>
       </section>

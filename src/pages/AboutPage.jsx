@@ -1,48 +1,47 @@
 import React from 'react';
-import { useOutletContext } from 'react-router-dom';
 import About from '../components/About';
 import Stack from '../components/Stack';
 import { PageHeader, CtaBand } from '../components/PageBits';
+import { SectionHeading } from '../components/Kit';
 import { site, experience, education } from '../data/site';
 import usePageMeta from '../hooks/usePageMeta';
 
 export default function AboutPage() {
-  const { openContact } = useOutletContext();
   usePageMeta('About', `About ${site.name}: ${site.positioning}. Experience, education and tools.`);
-
   return (
     <>
-      <PageHeader kicker="ABOUT" title={site.name} intro={site.positioning} toy="/images/blue_pyramid_11.png" />
-      <About onOpenContact={openContact} />
+      <PageHeader title="About Me" intro={site.positioning} />
+      <About id="story" heading="My Story" cta={false} />
 
-      <section className="page-section">
-        <div className="page-section-inner two-col">
-          <div>
-            <span className="page-kicker">EXPERIENCE</span>
-            <h2 className="section-title">Where I work</h2>
-          </div>
-          <ol className="timeline">
+      <section className="page-band">
+        <div className="gh-sheet page-sheet">
+          <SectionHeading sub="Where I build and where I teach.">Experience</SectionHeading>
+          <div className="exp-list">
             {experience.map((job) => (
-              <li key={job.org} className="timeline-item">
-                <span className="timeline-period">{job.period}</span>
-                <h3 className="timeline-org">{job.org}</h3>
-                <p className="timeline-role">{job.role}</p>
-                <p className="timeline-note">{job.note}</p>
-              </li>
+              <div key={job.org} className="gh-frame exp-frame">
+                <div className="gh-frame-inner exp-card">
+                  <span className="exp-period">{job.period}</span>
+                  <div>
+                    <h3 className="exp-org">{job.org}</h3>
+                    <p className="exp-role">{job.role}</p>
+                    <p className="exp-note">{job.note}</p>
+                  </div>
+                </div>
+              </div>
             ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="page-section is-tinted">
-        <div className="page-section-inner two-col">
-          <div>
-            <span className="page-kicker">EDUCATION</span>
-            <h2 className="section-title">Study</h2>
           </div>
-          <div className="timeline-item">
-            <h3 className="timeline-org">{education.award}</h3>
-            <p className="timeline-role">{education.school}</p>
+
+          <div className="page-sub-block">
+            <SectionHeading>Education</SectionHeading>
+            <div className="gh-frame exp-frame exp-single">
+              <div className="gh-frame-inner exp-card">
+                <span className="exp-period">National Diploma</span>
+                <div>
+                  <h3 className="exp-org">{education.award}</h3>
+                  <p className="exp-role">{education.school}</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

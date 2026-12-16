@@ -6,15 +6,3 @@
   overflow-x: hidden;
 }
 
-/* 3px Top Scroll Progress Indicator Bar */
-.scroll-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3.5px;
-  background: linear-gradient(90deg, #7546D8, #5E32BE, #6670FF, #00CC99);
-  z-index: 9999;
-  transform-origin: left;
-  transform: scaleX(0);
-  will-change: transform;
-}

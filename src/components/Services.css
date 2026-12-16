@@ -1,139 +1,19 @@
-/* Services Section: Exact Overlapping Sticky Cards with Fade-Out Physics */
-
-.services-deck-section {
-  position: relative;
-  width: 100%;
-  background-color: #FFFFFF;
-  padding: 80px 24px 140px 24px;
+.services-section { background: var(--canvas-base); padding: 130px 0 120px; position: relative; }
+.services-list { max-width: 1300px; margin: 70px auto 0; padding: 0 38px; }
+.service-row { position: sticky; top: 110px; min-height: 62vh; display: flex; flex-direction: column; background: var(--canvas-base); }
+.service-row-inner { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(30px, 6vw, 60px); align-items: start; padding-top: 10px; }
+.service-meta { position: relative; padding-top: clamp(52px, 6vw, 78px); }
+.service-num {
+  position: absolute; top: 0; left: -4px; font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(90px, 10.5vw, 150px); line-height: 0.8; color: #fff; letter-spacing: -4px; z-index: 0; user-select: none;
 }
-
-.services-deck-header {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.services-deck-title {
-  font-family: var(--font-display);
-  font-size: clamp(38px, 4.5vw, 56px);
-  font-weight: 700;
-  letter-spacing: -1.5px;
-  color: #000000;
-}
-
-/* Overlapping Stacking Runway */
-.services-stack-runway {
-  position: relative;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Individual Sticky Chapter — Seamless Surface without Card Box-Shadow */
-.service-sticky-card {
-  position: sticky;
-  top: 120px;
-  width: 100%;
-  min-height: 70vh;
-  background-color: #FFFFFF;
-  border-radius: 0;
-  padding: 60px 24px;
-  margin-bottom: 70px;
-  box-shadow: none;
-  border: none;
-  display: flex;
-  align-items: center;
-  transform-origin: center top;
-  will-change: transform, opacity;
-}
-
-.service-card-layout {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 60px;
-  align-items: center;
-}
-
-/* Left Side: Number + Title */
-.service-meta-side {
-  display: flex;
-  flex-direction: column;
-}
-
-.service-giant-num {
-  font-family: var(--font-display);
-  font-size: clamp(100px, 14vw, 180px);
-  font-weight: 900;
-  letter-spacing: -5px;
-  color: rgba(0, 0, 0, 0.06);
-  line-height: 0.85;
-  user-select: none;
-  margin-bottom: 12px;
-}
-
-.service-display-title {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3.2vw, 40px);
-  font-weight: 700;
-  letter-spacing: -1px;
-  color: #000000;
-  line-height: 1.15;
-  margin: 0;
-}
-
-/* Right Side: Copy + 3D Toy */
-.service-narrative-side {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-}
-
-.service-body-copy {
-  font-family: var(--font-body);
-  font-size: clamp(16px, 1.8vw, 19px);
-  line-height: 1.65;
-  color: #444444;
-  letter-spacing: -0.2px;
-  margin: 0;
-}
-
-.service-floating-toy {
-  display: flex;
-  justify-content: flex-end;
-  padding-right: 20px;
-}
-
-.service-floating-toy img {
-  width: clamp(110px, 13vw, 170px);
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.14));
-  animation: floatServiceToy 7s ease-in-out infinite;
-}
-
-@keyframes floatServiceToy {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-12px) rotate(4deg); }
-}
-
-/* Responsive */
-@media (max-width: 860px) {
-  .service-sticky-card {
-    position: relative;
-    top: 0 !important;
-    min-height: auto;
-    padding: 40px 24px;
-    margin-bottom: 40px;
-    border-radius: 28px;
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-  }
-  .service-card-layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .service-giant-num {
-    font-size: 80px;
-  }
+.service-title { position: relative; z-index: 1; font-family: var(--font-display); font-weight: 500; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.25; color: #000; max-width: 240px; }
+.service-text { font-size: clamp(16px, 1.45vw, 20px); line-height: 1.32; color: #555; max-width: 640px; }
+.service-toy { display: flex; justify-content: center; margin-top: auto; padding: 40px 0 20px; pointer-events: none; }
+.service-toy img { width: clamp(46px, 4.4vw, 64px); filter: drop-shadow(0 12px 16px rgba(0,0,0,0.12)); }
+@media (max-width: 760px) {
+  .services-section { padding: 90px 0 80px; }
+  .services-list { padding: 0 18px; margin-top: 40px; }
+  .service-row { position: relative; top: auto; min-height: 0; padding-bottom: 30px; }
+  .service-row-inner { grid-template-columns: 1fr; gap: 16px; }
 }

@@ -5,6 +5,13 @@
 export const projects = [
   {
     slug: 'examos',
+    gallery: [
+      { src: '/work/examos-architecture.svg', caption: 'Retrieval pipeline, drawn from the source code.' },
+      { src: null, caption: 'Student dashboard' },
+      { src: null, caption: 'A quiz generated from uploaded notes' },
+      { src: null, caption: 'Personal study plan' },
+    ],
+    short: 'AI Study Platform',
     title: 'ExamOS',
     tagline: 'An AI study platform that turns a student’s own notes into quizzes, flashcards and a study plan.',
     context: 'GHD Learn',
@@ -59,6 +66,13 @@ export const projects = [
   },
   {
     slug: 'tngimpact',
+    gallery: [
+      { src: null, caption: 'Home page' },
+      { src: null, caption: 'Programme registration' },
+      { src: null, caption: 'Donations with Paystack verification' },
+      { src: null, caption: 'Admin panel, shown with demo data' },
+    ],
+    short: 'Nonprofit Web Platform',
     title: 'TNGImpact',
     tagline: 'The website and admin platform for a youth-development nonprofit in Ile-Ife, Nigeria.',
     context: 'Transforming the Next Generation Initiative',
@@ -117,6 +131,11 @@ export const projects = [
   },
   {
     slug: 'reliability-lab',
+    gallery: [
+      { src: '/work/lab-results.svg', caption: 'hit@3 by retriever and query type.' },
+      { src: null, caption: 'Benchmark console output' },
+    ],
+    short: 'AI Evaluation Benchmark',
     title: 'TNGImpact AI Reliability Lab',
     tagline: 'An offline benchmark that measured whether my own AI assistant could answer what visitors actually ask.',
     context: 'Personal research',
@@ -168,6 +187,12 @@ export const projects = [
   },
   {
     slug: 'catazet',
+    gallery: [
+      { src: '/work/catazet-home.png', caption: 'Public landing page.' },
+      { src: null, caption: 'Specialist application flow' },
+      { src: null, caption: 'Mobile layout' },
+    ],
+    short: 'UI/UX for an AI Talent Platform',
     title: 'Catazet AI',
     tagline: 'A platform connecting companies with domain-expert contributors for AI evaluation and training data.',
     context: 'US-based company',
@@ -202,6 +227,13 @@ export const projects = [
   },
   {
     slug: 'ghd-design-intelligence',
+    gallery: [
+      { src: '/work/design-ai-motion-flyer.png', caption: 'Class flyer built as editable layers.' },
+      { src: '/work/design-webdev-flyer.png', caption: 'Web development programme flyer.' },
+      { src: '/work/design-uiux-flyer.png', caption: 'UI/UX programme flyer.' },
+      { src: null, caption: 'The layered PSD open in Photoshop' },
+    ],
+    short: 'Photoshop Design Automation',
     title: 'GHD Design Intelligence',
     tagline: 'A local system that drives Adobe Photoshop from code to produce editable, layered designs.',
     context: 'Creative automation',
@@ -245,6 +277,11 @@ export const projects = [
   },
   {
     slug: 'crave',
+    gallery: [
+      { src: '/work/crave-desktop.png', caption: 'Home screen on desktop.' },
+      { src: '/work/crave-mobile.png', caption: 'Mobile layout with the pill navigation.' },
+    ],
+    short: 'Food Ordering Front End',
     title: 'Crave',
     tagline: 'A mobile-first food discovery and ordering front end.',
     context: 'Product design demo',
@@ -265,6 +302,10 @@ export const projects = [
   },
   {
     slug: 'idea-to-motion',
+    gallery: [
+      { src: '/work/idea-to-motion.png', caption: 'Bootcamp landing page.' },
+    ],
+    short: 'Bootcamp Landing Page',
     title: 'Idea to Motion',
     tagline: 'Landing page for a weekend bootcamp on AI video, motion design and content creation.',
     context: 'GHD Studio bootcamp',
@@ -281,6 +322,10 @@ export const projects = [
   },
   {
     slug: 'dosepal',
+    gallery: [
+      { src: '/work/dosepal-login.png', caption: 'Sign-in screen.' },
+    ],
+    short: 'Medication Reminder App',
     title: 'DosePal',
     tagline: 'A medication-adherence web app for tracking schedules and sending reminders.',
     context: 'Health tech',
@@ -296,6 +341,7 @@ export const projects = [
   },
   {
     slug: 'attendease',
+    short: 'School Attendance App',
     title: 'AttendEase Pro',
     tagline: 'An installable attendance-verification web app for schools, with automated reports.',
     context: 'School systems',
@@ -310,6 +356,7 @@ export const projects = [
   },
   {
     slug: 'fracerstore',
+    short: 'Real Estate Platform',
     title: 'FracerStore',
     tagline: 'A Nigerian real-estate listing platform with property search, an admin panel and Paystack payments.',
     context: 'Real estate',
@@ -324,6 +371,7 @@ export const projects = [
   },
   {
     slug: 'wakelit-studio',
+    short: 'AI Video Production Engine',
     title: 'Wakelit Studio',
     tagline: 'A local engine that automates AI video production: story breakdown, prompts, generation and FFmpeg editing.',
     context: 'Creative automation',

@@ -1,37 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader, CtaBand } from '../components/PageBits';
+import { SectionHeading } from '../components/Kit';
 import usePageMeta from '../hooks/usePageMeta';
 
 const roles = [
-  {
-    org: 'GHD Learn',
-    role: 'Full-Stack JavaScript Instructor',
-    text: 'Project-based teaching of web development, from HTML and CSS to JavaScript, React and APIs. ExamOS, my AI study platform, was built for GHD Learn’s students.',
-  },
-  {
-    org: 'Classic System Infotech',
-    role: 'Programming and UI/UX instruction · Oct 2026 – present',
-    text: 'Teaching programming fundamentals and interface design to learners.',
-  },
+  { org: 'GHD Learn', role: 'Full-Stack JavaScript Instructor', text: 'Project-based teaching of web development, from HTML and CSS to JavaScript, React and APIs. ExamOS, my AI study platform, was built for GHD Learn’s students.' },
+  { org: 'Classic System Infotech', role: 'Programming and UI/UX instruction · Oct 2026 – present', text: 'Teaching programming fundamentals and interface design to learners.' },
 ];
 
 const tracks = [
-  {
-    title: 'Web development',
-    length: '4-month programme',
-    topics: ['HTML & CSS', 'JavaScript', 'React', 'Responsive web', 'APIs', 'AI-assisted coding'],
-  },
-  {
-    title: 'UI/UX design',
-    length: '2-month programme',
-    topics: ['Figma', 'UI design', 'UX research', 'Wireframing', 'Prototyping', 'AI design tools'],
-  },
-  {
-    title: 'AI video & motion design',
-    length: 'Short class and weekend bootcamp',
-    topics: ['AI video generation', 'Kinetic typography', 'Photoshop & After Effects compositing', 'Sound sync and reel editing'],
-  },
+  { title: 'Web Development', length: '4-month programme', tone: 'orange', topics: ['HTML & CSS', 'JavaScript', 'React', 'Responsive web', 'APIs', 'AI-assisted coding'] },
+  { title: 'UI/UX Design', length: '2-month programme', tone: 'blue', topics: ['Figma', 'UI design', 'UX research', 'Wireframing', 'Prototyping', 'AI design tools'] },
+  { title: 'AI Video & Motion', length: 'Class and weekend bootcamp', tone: 'orange', topics: ['AI video generation', 'Kinetic typography', 'Photoshop & After Effects compositing', 'Sound sync and reel editing'] },
 ];
 
 const principles = [
@@ -48,79 +29,69 @@ const materials = [
 
 export default function TeachingPage() {
   usePageMeta('Teaching', 'Victor Awolola teaches full-stack JavaScript at GHD Learn, plus programming, UI/UX and AI motion design.');
-
   return (
     <>
-      <PageHeader
-        kicker="TEACHING"
-        title="I teach what I build"
-        intro="Full-stack JavaScript, web fundamentals, UI/UX and AI-assisted creative work, taught through real projects."
-        toy="/images/yellow_cube_9.png"
-      />
+      <PageHeader title="Teaching" intro="I teach what I build: full-stack JavaScript, web fundamentals, UI/UX and AI-assisted creative work." />
 
-      <section className="page-section">
-        <div className="page-section-inner">
-          <span className="page-kicker">ROLES</span>
-          <h2 className="section-title">Where I teach</h2>
-          <div className="card-grid two">
+      <section className="page-band">
+        <div className="gh-sheet page-sheet">
+          <SectionHeading>Where I Teach</SectionHeading>
+          <div className="exp-list">
             {roles.map((r) => (
-              <div key={r.org} className="info-card">
-                <h3 className="info-card-title">{r.org}</h3>
-                <p className="info-card-sub">{r.role}</p>
-                <p className="info-card-text">{r.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section is-tinted">
-        <div className="page-section-inner">
-          <span className="page-kicker">CURRICULUM</span>
-          <h2 className="section-title">What I teach</h2>
-          <div className="card-grid three">
-            {tracks.map((t) => (
-              <div key={t.title} className="info-card">
-                <h3 className="info-card-title">{t.title}</h3>
-                <p className="info-card-sub">{t.length}</p>
-                <ul className="topic-list">{t.topics.map((x) => <li key={x}>{x}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section">
-        <div className="page-section-inner two-col">
-          <div>
-            <span className="page-kicker">APPROACH</span>
-            <h2 className="section-title">How I teach</h2>
-          </div>
-          <ol className="principles">
-            {principles.map(([title, text], i) => (
-              <li key={title}>
-                <span className="principle-num">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3 className="timeline-org">{title}</h3>
-                  <p className="timeline-note">{text}</p>
+              <div key={r.org} className="gh-frame exp-frame">
+                <div className="gh-frame-inner exp-card">
+                  <span className="exp-period">{r.role}</span>
+                  <div>
+                    <h3 className="exp-org">{r.org}</h3>
+                    <p className="exp-note">{r.text}</p>
+                  </div>
                 </div>
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
-      <section className="page-section is-tinted">
-        <div className="page-section-inner">
-          <span className="page-kicker">PROGRAMME MATERIALS</span>
-          <h2 className="section-title">Class flyers I designed</h2>
-          <p className="section-lead">
-            Built with my own Photoshop automation pipeline,{' '}
-            <Link to="/projects/ghd-design-intelligence">GHD Design Intelligence</Link>.
-          </p>
-          <div className="card-grid three">
+      <section className="page-band is-canvas">
+        <SectionHeading>What I Teach</SectionHeading>
+        <div className="track-grid">
+          {tracks.map((t) => (
+            <div key={t.title} className="gh-frame is-soft plan-frame">
+              <div className="gh-frame-inner plan-card">
+                <h3 className="plan-name">{t.title}</h3>
+                <p className={`track-length is-${t.tone}`}>{t.length}</p>
+                <ul className="plan-features">
+                  {t.topics.map((x) => <li key={x}><span className="teal-dot" aria-hidden="true" />{x}</li>)}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="page-band is-canvas">
+        <SectionHeading>How I Teach</SectionHeading>
+        <div className="principle-list">
+          {principles.map(([title, text], i) => (
+            <div key={title} className="service-row-inner principle-row">
+              <div className="service-meta">
+                <span className="service-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="service-title">{title}</h3>
+              </div>
+              <p className="service-text">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="page-band">
+        <div className="gh-sheet page-sheet">
+          <SectionHeading sub={<>Built with my own Photoshop automation pipeline, <Link to="/projects/ghd-design-intelligence">GHD Design Intelligence</Link>.</>}>
+            Programme Materials
+          </SectionHeading>
+          <div className="material-grid">
             {materials.map((m) => (
-              <figure key={m.src} className="cs-figure">
+              <figure key={m.src} className="gh-frame is-grey material-frame">
                 <img src={m.src} alt={m.caption} loading="lazy" decoding="async" />
                 <figcaption>{m.caption}</figcaption>
               </figure>

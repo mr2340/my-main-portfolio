@@ -1,24 +1,49 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import gsap from 'gsap';
-import { prefersReducedMotion } from '../lib/motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { getProject, projects } from '../data/projects';
 import { ProjectCover } from '../components/Projects';
-import { CtaBand } from '../components/PageBits';
+import { prefersReducedMotion } from '../lib/motion';
 import usePageMeta from '../hooks/usePageMeta';
 import NotFound from './NotFound';
+import './ProjectDetail.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function ExternalLinks({ links }) {
-  if (!links?.length) return null;
+// One image slot: a genuine image, or a labelled placeholder until it is captured.
+function Shot({ item, accent, tall }) {
   return (
-    <div className="cs-links">
-      {links.map((l) => (
-        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="cs-link-pill">
-          {l.label} ↗
-        </a>
+    <figure className={`cs-shot ${tall ? 'is-tall' : ''}`}>
+      <div className="cs-shot-media" style={{ '--cs-accent': accent }}>
+        {item.src ? (
+          <img src={item.src} alt={item.caption} loading="lazy" decoding="async" className={item.src.endsWith('.svg') ? 'is-diagram' : ''} />
+        ) : (
+          <div className="cs-shot-pending"><span>{item.caption}</span><small>Screenshot coming soon</small></div>
+        )}
+      </div>
+      <figcaption>{item.caption}</figcaption>
+    </figure>
+  );
+}
+
+function Gallery({ items, accent }) {
+  if (!items.length) return null;
+  return (
+    <div className="cs-gallery">
+      {items.map((item, i) => <Shot key={item.caption} item={item} accent={accent} tall={i % 2 === 1} />)}
+    </div>
+  );
+}
+
+function Rows({ rows }) {
+  return (
+    <div className="cs-rows">
+      {rows.map(([label, value]) => (
+        <div key={label} className="cs-row">
+          <span className="cs-row-label">{label}</span>
+          <div className="cs-row-value">{value}</div>
+        </div>
       ))}
     </div>
   );
@@ -28,16 +53,16 @@ export default function ProjectDetail() {
   const { slug } = useParams();
   const project = getProject(slug);
   const ref = useRef(null);
-
   usePageMeta(project ? project.title : 'Project not found', project ? project.tagline : 'This project does not exist.');
 
   useLayoutEffect(() => {
     if (!project || prefersReducedMotion()) return undefined;
     const ctx = gsap.context(() => {
-      gsap.from('.cs-anim', { y: 28, opacity: 0, duration: 0.8, stagger: 0.07, ease: 'power3.out', clearProps: 'all' });
-      gsap.utils.toArray('.cs-block').forEach((el) => {
-        gsap.from(el, { scrollTrigger: { trigger: el, start: 'top 85%' }, y: 30, opacity: 0, duration: 0.7, ease: 'power3.out', clearProps: 'all' });
+      gsap.from('.cs-reveal-first', { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', clearProps: 'all' });
+      gsap.utils.toArray('.cs-reveal').forEach((el) => {
+        gsap.from(el, { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 88%' } });
       });
+      gsap.to('.cs-hero-media', { scale: 1.06, ease: 'none', scrollTrigger: { trigger: '.cs-hero', start: 'top top', end: 'bottom top', scrub: true } });
     }, ref);
     return () => ctx.revert();
   }, [slug]);
@@ -45,106 +70,94 @@ export default function ProjectDetail() {
   if (!project) return <NotFound />;
 
   const cs = project.caseStudy;
-  // Don't repeat the cover image in the evidence gallery.
-  const evidence = (cs?.media || []).filter((m) => m.src !== project.image);
-  const idx = projects.indexOf(project);
-  const next = projects[(idx + 1) % projects.length];
+  const gallery = (project.gallery || []).filter((g) => g.src !== project.image);
+  const firstShots = gallery.slice(0, 2);
+  const laterShots = gallery.slice(2);
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+
+  const overview = [
+    ['Overview', <p key="o">{cs?.problem || project.tagline}</p>],
+    ...(cs?.role ? [['My role', <p key="r">{cs.role}</p>]] : []),
+    ['Status', <p key="s">{project.status} · {project.year} · {project.context}</p>],
+    ['Stack', <p key="t">{project.stack.join(', ')}</p>],
+  ];
 
   return (
-    <article ref={ref} className="cs-page" style={{ '--cs-accent': project.accent }}>
-      <header className="cs-hero">
-        <Link to="/projects" className="cs-back cs-anim">← All projects</Link>
-        <div className="cs-meta cs-anim">
-          <span className="project-status-tag">{project.status}</span>
-          <span className="cs-meta-text">{project.category}</span>
-          <span className="cs-meta-text">{project.year}</span>
-        </div>
-        <h1 className="cs-title cs-anim">{project.title}</h1>
-        <p className="cs-tagline cs-anim">{project.tagline}</p>
-        <div className="cs-anim"><ExternalLinks links={project.links} /></div>
+    <article ref={ref} className="cs" style={{ '--cs-accent': project.accent }}>
+      <header className="cs-head">
+        <Link to="/projects" className="cs-label cs-reveal-first">{project.title}</Link>
+        <h1 className="cs-title cs-reveal-first">{project.tagline}</h1>
       </header>
 
-      <div className="cs-cover cs-anim">
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={project.imageAlt || ''}
-            className={project.image.endsWith('.svg') ? 'is-diagram' : ''}
-            decoding="async"
-          />
-        ) : (
-          <ProjectCover project={project} />
-        )}
-      </div>
-
-      <div className="cs-body">
-        <aside className="cs-facts cs-block">
-          <dl>
-            <dt>Context</dt>
-            <dd>{project.context}</dd>
-            {cs?.role && (<><dt>My role</dt><dd>{cs.role}</dd></>)}
-            <dt>Stack</dt>
-            <dd>
-              <ul className="cs-stack">{project.stack.map((s) => <li key={s}>{s}</li>)}</ul>
-            </dd>
-          </dl>
-        </aside>
-
-        <div className="cs-main">
-          {cs?.problem && (
-            <section className="cs-block">
-              <h2 className="cs-h2">The problem</h2>
-              <p className="cs-p">{cs.problem}</p>
-            </section>
-          )}
-
-          {cs?.sections.map((sec) => (
-            <section key={sec.heading} className="cs-block">
-              <h2 className="cs-h2">{sec.heading}</h2>
-              {sec.body && <p className="cs-p">{sec.body}</p>}
-              {sec.list && (
-                <ul className="cs-list">{sec.list.map((item) => <li key={item}>{item}</li>)}</ul>
-              )}
-              {sec.link && <Link to={sec.link.to} className="cs-inline-link">{sec.link.label} →</Link>}
-            </section>
-          ))}
-
-          {!cs && project.summaryPoints && (
-            <section className="cs-block">
-              <h2 className="cs-h2">Highlights</h2>
-              <ul className="cs-list">{project.summaryPoints.map((item) => <li key={item}>{item}</li>)}</ul>
-            </section>
-          )}
-
-          {evidence.length > 0 && (
-            <section className="cs-block">
-              <h2 className="cs-h2">Evidence</h2>
-              <div className={`cs-media ${evidence.length > 1 ? 'is-grid' : ''}`}>
-                {evidence.map((m) => (
-                  <figure key={m.src} className="cs-figure">
-                    <img src={m.src} alt={m.caption} loading="lazy" decoding="async" />
-                    <figcaption><strong>{m.kind}.</strong> {m.caption}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {cs?.limits?.length > 0 && (
-            <section className="cs-block cs-limits">
-              <h2 className="cs-h2">Limits and what’s next</h2>
-              <ul className="cs-list">{cs.limits.map((item) => <li key={item}>{item}</li>)}</ul>
-            </section>
+      <div className="cs-hero cs-reveal-first">
+        <div className="cs-hero-media">
+          {project.image ? (
+            <img src={project.image} alt={project.imageAlt || ''} className={project.image.endsWith('.svg') ? 'is-diagram' : ''} decoding="async" />
+          ) : (
+            <ProjectCover project={project} />
           )}
         </div>
       </div>
 
-      <nav className="cs-next" aria-label="Next project">
-        <span className="page-kicker">NEXT PROJECT</span>
-        <Link to={`/projects/${next.slug}`} className="cs-next-link">{next.title} →</Link>
-      </nav>
+      <section className="cs-block cs-reveal">
+        <h2 className="cs-h2">Product overview</h2>
+        <Rows rows={overview} />
+      </section>
 
-      <CtaBand />
+      {firstShots.length > 0 && <div className="cs-reveal"><Gallery items={firstShots} accent={project.accent} /></div>}
+
+      {cs?.sections.map((sec, i) => (
+        <React.Fragment key={sec.heading}>
+          <section className="cs-block cs-reveal">
+            <h2 className="cs-h2">{sec.heading}</h2>
+            <div className="cs-split">
+              <span className="cs-row-label">{String(i + 1).padStart(2, '0')}</span>
+              <div className="cs-split-body">
+                {sec.body && <p className="cs-lead">{sec.body}</p>}
+                {sec.list && <ul className="cs-bullets">{sec.list.map((item) => <li key={item}>{item}</li>)}</ul>}
+                {sec.link && <Link to={sec.link.to} className="cs-underline">{sec.link.label}</Link>}
+              </div>
+            </div>
+          </section>
+          {i === 0 && laterShots.length > 0 && <div className="cs-reveal"><Gallery items={laterShots} accent={project.accent} /></div>}
+        </React.Fragment>
+      ))}
+
+      {!cs && laterShots.length > 0 && <div className="cs-reveal"><Gallery items={laterShots} accent={project.accent} /></div>}
+
+      {!cs && project.summaryPoints && (
+        <section className="cs-block cs-reveal">
+          <h2 className="cs-h2">Highlights</h2>
+          <div className="cs-split">
+            <span className="cs-row-label">01</span>
+            <ul className="cs-bullets">{project.summaryPoints.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+        </section>
+      )}
+
+      {cs?.limits?.length > 0 && (
+        <section className="cs-block cs-reveal">
+          <h2 className="cs-h2">Limits and what’s next</h2>
+          <Rows rows={cs.limits.map((l, i) => [`Note ${String(i + 1).padStart(2, '0')}`, <p key={l}>{l}</p>])} />
+        </section>
+      )}
+
+      {project.links?.length > 0 && (
+        <div className="cs-links cs-reveal">
+          {project.links.map((l) => (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="cs-underline">{l.label}</a>
+          ))}
+        </div>
+      )}
+
+      <Link to={`/projects/${next.slug}`} className="cs-next" aria-label={`Next project: ${next.title}`}>
+        <span className="cs-next-name">Next: {next.title}</span>
+        <span className="cs-next-marquee" aria-hidden="true">
+          <span className="cs-next-track">
+            {Array.from({ length: 6 }).map((_, i) => <span key={i}>Next project</span>)}
+          </span>
+        </span>
+      </Link>
     </article>
   );
 }

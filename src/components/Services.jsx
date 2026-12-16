@@ -1,127 +1,57 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { prefersReducedMotion } from '../lib/motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SectionHeading } from './Kit';
+import { prefersReducedMotion } from '../lib/motion';
 import './Services.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const servicesChapters = [
-  {
-    num: '01',
-    title: 'Full-Stack Web Development',
-    desc: 'Complete web applications from interface to database: React front ends, Node.js or PHP backends, MySQL, authentication, payments and deployment with CI.',
-    toy: '/images/orange_pyramid_4.png'
-  },
-  {
-    num: '02',
-    title: 'Backend & API Development',
-    desc: 'REST APIs, relational schema design, background jobs and queues, payment verification, and security basics done properly: rate limiting, CSRF, validation and logging.',
-    toy: '/images/blue_cylinder_6.png'
-  },
-  {
-    num: '03',
-    title: 'Applied AI Integration & Automation',
-    desc: 'Retrieval-augmented features grounded in your own documents, LLM function calling over your data, retries and fallbacks, and an evaluation set so you can see whether it actually works.',
-    toy: '/images/purple_sphere_5.png'
-  },
-  {
-    num: '04',
-    title: 'UI/UX & Product Design',
-    desc: 'User flows, wireframes, design systems and clickable Figma prototypes, designed with the build in mind so handoff to development is clean.',
-    toy: '/images/green_element_8.png'
-  },
-  {
-    num: '05',
-    title: 'Graphic Design & Creative Technology',
-    desc: 'Brand assets, flyers and campaign graphics in Photoshop and Illustrator, including scripted automation that produces editable, layered files.',
-    toy: '/images/turquoise_star_7.png'
-  },
-  {
-    num: '06',
-    title: 'Technical Training & Mentoring',
-    desc: 'Project-based teaching in full-stack JavaScript, web fundamentals and UI/UX, for individuals, cohorts and teams.',
-    toy: '/images/yellow_cube_9.png'
-  }
+export const services = [
+  ['Full-Stack Web Development', 'Complete web applications from interface to database: React front ends, Node.js or PHP backends, MySQL, authentication, payments and deployment with CI. Built to stay small, fast and maintainable.', 'orange_pyramid_4.png'],
+  ['Backend & API Development', 'REST APIs, relational schema design, background jobs and queues, payment verification, and security done properly: rate limiting, CSRF protection, validation and activity logs.', 'blue_cylinder_6.png'],
+  ['Applied AI Integration & Automation', 'Retrieval-augmented features grounded in your own documents, LLM function calling over your data, retries and fallbacks, and an evaluation set so you can see whether it actually works before launch.', 'purple_sphere_5.png'],
+  ['UI/UX & Product Design', 'User flows, wireframes, design systems and clickable Figma prototypes, designed with the build in mind so the handoff to development is clean and nothing gets lost.', 'green_element_8.png'],
+  ['Graphic Design & Creative Technology', 'Brand assets, flyers and campaign graphics in Photoshop and Illustrator, including scripted automation that produces editable, layered files instead of flat images.', 'turquoise_star_7.png'],
+  ['Technical Training & Mentoring', 'Project-based teaching in full-stack JavaScript, web fundamentals and UI/UX, for individuals, cohorts and teams, with mentorship and real projects at the centre.', 'yellow_cube_9.png'],
 ];
 
-export default function Services() {
-  const containerRef = useRef(null);
+export default function Services({ heading = 'Services' }) {
+  const ref = useRef(null);
 
   useLayoutEffect(() => {
-    const isMobile = window.matchMedia('(max-width: 860px)').matches;
-    if (isMobile || prefersReducedMotion()) return undefined;
-
+    if (prefersReducedMotion()) return undefined;
     const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray('.service-sticky-card');
-
-      cards.forEach((card, i) => {
-        if (i === cards.length - 1) return; // Last card stays visible
-
-        const nextCard = cards[i + 1];
-
-        // When next item scrolls up and overlaps this item, fade out and gently move previous item
-        ScrollTrigger.create({
-          trigger: nextCard,
-          start: 'top 80%',
-          end: 'top 25%',
-          scrub: true,
-          onUpdate: (self) => {
-            gsap.set(card, {
-              scale: 1 - self.progress * 0.06,
-              opacity: 1 - self.progress * 1.0,
-              y: -self.progress * 40,
-              filter: `blur(${self.progress * 4}px)`,
-            });
-          },
-        });
+      const rows = gsap.utils.toArray('.service-row');
+      rows.forEach((row, i) => {
+        if (i < rows.length - 1) {
+          gsap.to(row.querySelector('.service-row-inner'), {
+            opacity: 0, filter: 'blur(6px)', y: -30, ease: 'none',
+            scrollTrigger: { trigger: rows[i + 1], start: 'top 85%', end: 'top 35%', scrub: true },
+          });
+        }
+        gsap.to(row.querySelector('.service-toy img'), { rotate: 30, y: -40, ease: 'none', scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
-    }, containerRef);
-
+    }, ref);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={containerRef} id="services" className="services-deck-section">
-      <div className="container">
-        {/* Pinned Title Header */}
-        <div className="services-deck-header">
-          <h2 className="services-deck-title">Services</h2>
-        </div>
-
-        {/* Overlapping Sticky Stacking Runway — No Boxed Shadow Cards */}
-        <div className="services-stack-runway">
-          {servicesChapters.map((srv, idx) => (
-            <div
-              key={srv.num}
-              className="service-sticky-card"
-              style={{
-                zIndex: idx + 1,
-                top: `${120 + idx * 6}px`,
-              }}
-            >
-              <div className="service-card-layout">
-                {/* Left Column: Giant Number + Title */}
-                <div className="service-meta-side">
-                  <div className="service-giant-num" aria-hidden="true">
-                    {srv.num}
-                  </div>
-                  <h3 className="service-display-title">{srv.title}</h3>
-                </div>
-
-                {/* Right Column: Narrative Description + 3D Floating Toy */}
-                <div className="service-narrative-side">
-                  <p className="service-body-copy">{srv.desc}</p>
-                  {srv.toy && (
-                    <div className="service-floating-toy">
-                      <img src={srv.toy} alt="" />
-                    </div>
-                  )}
-                </div>
+    <section id="services" ref={ref} className="services-section">
+      <SectionHeading>{heading}</SectionHeading>
+      <div className="services-list">
+        {services.map(([title, text, toy], i) => (
+          <article key={title} className="service-row">
+            <div className="service-row-inner">
+              <div className="service-meta">
+                <span className="service-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="service-title">{title}</h3>
               </div>
+              <p className="service-text">{text}</p>
             </div>
-          ))}
-        </div>
+            <div className="service-toy" aria-hidden="true"><img src={`/images/${toy}`} alt="" /></div>
+          </article>
+        ))}
       </div>
     </section>
   );

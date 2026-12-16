@@ -1,40 +1,43 @@
 /* Cohesion Design Tokens & Global Master Reset */
 :root {
+  /* Sampled from the Cohesion reference recording */
   --canvas-base: #F2F2F2;
   --surface-white: #FFFFFF;
   --surface-contrast: #FAFAFA;
   --surface-dark: #050505;
   --text-primary: #000000;
-  --text-secondary: #4D4D4D;
+  --text-secondary: #555555;
   --text-muted: #808080;
-  
-  /* Brand Accent: Purple Palette */
-  --accent-purple: #7546D8;
-  --accent-purple-hover: #5E32BE;
-  --accent-purple-light: rgba(117, 70, 216, 0.08);
-  --accent-purple-glow: rgba(117, 70, 216, 0.25);
 
-  --accent-primary: #7546D8;
-  --accent-primary-hover: #5E32BE;
-  --accent-primary-light: rgba(117, 70, 216, 0.08);
-  --accent-primary-glow: rgba(117, 70, 216, 0.25);
+  --orange: #FA4606;
+  --orange-hover: #E23D02;
+  --blue: #666EFE;
+  --blue-hover: #535BF0;
+  --frame: #EAEAFE;
+  --frame-soft: #F4F5FE;
+  --frame-grey: #ECECF3;
+  --teal: #00C897;
+  --teal-ring: #69FED9;
+  --avatar-blue: #646CFC;
 
-  --accent-orange: #7546D8;
-  --accent-blue: #6670FF;
-  --accent-blue-light: rgba(102, 112, 255, 0.08);
-  --accent-mint: #00CC99;
-  --accent-cyan: #66FFD9;
-  --accent-yellow: #FACC15;
-  
+  --accent-primary: var(--orange);
+  --accent-primary-hover: var(--orange-hover);
+  --accent-primary-light: rgba(250, 70, 6, 0.08);
+  --accent-purple: var(--orange);
+  --accent-purple-hover: var(--orange-hover);
+  --accent-purple-light: rgba(250, 70, 6, 0.08);
+  --accent-purple-glow: rgba(250, 70, 6, 0.25);
+
   --border-subtle: rgba(0, 0, 0, 0.06);
   --border-card: rgba(0, 0, 0, 0.04);
   --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 30px 60px -12px rgba(0, 0, 0, 0.15);
-  
+
   --font-display: 'Public Sans', system-ui, -apple-system, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Public Sans', system-ui, -apple-system, sans-serif;
   --font-serif: 'PT Serif', Georgia, serif;
+  --font-case: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 *, *::before, *::after {

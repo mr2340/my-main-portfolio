@@ -6,61 +6,48 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ContactModal from './ContactModal';
+import { setLenis, scrollToId } from '../lib/scroll';
+import './Kit.css';
 
 export default function Layout() {
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const lenisRef = useRef(null);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
-  // One Lenis instance for the whole app.
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frame;
     if (!reduceMotion) {
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        touchMultiplier: 1.5,
-      });
+      const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, touchMultiplier: 1.5 });
       lenisRef.current = lenis;
+      setLenis(lenis);
       lenis.on('scroll', ScrollTrigger.update);
-      const raf = (time) => {
-        lenis.raf(time);
-        frame = requestAnimationFrame(raf);
-      };
+      const raf = (time) => { lenis.raf(time); frame = requestAnimationFrame(raf); };
       frame = requestAnimationFrame(raf);
     }
-
-    const handleScroll = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(total > 0 ? window.scrollY / total : 0);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
     return () => {
       cancelAnimationFrame(frame);
       lenisRef.current?.destroy();
       lenisRef.current = null;
-      window.removeEventListener('scroll', handleScroll);
+      setLenis(null);
     };
   }, []);
 
-  // New page: jump to the top and let scroll animations re-measure.
+  // New page: go to the requested section, or to the top.
   useEffect(() => {
     if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
     else window.scrollTo(0, 0);
-    setScrollProgress(0);
-    const id = setTimeout(() => ScrollTrigger.refresh(), 120);
+    const id = setTimeout(() => {
+      ScrollTrigger.refresh();
+      if (hash) scrollToId(hash.slice(1));
+    }, 160);
     return () => clearTimeout(id);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   const openContact = () => setIsContactOpen(true);
 
   return (
     <div className="cohesion-app">
-      <div className="scroll-progress-bar" style={{ transform: `scaleX(${scrollProgress})` }} />
       <a href="#main" className="skip-link">Skip to content</a>
       <Navbar onOpenContact={openContact} />
       <main id="main">

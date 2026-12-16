@@ -1,0 +1,46 @@
+/* ---------- Template primitives ---------- */
+
+/* White rounded sheet that sits on the grey canvas with 24px side margins */
+.gh-sheet { background: var(--surface-white); border-radius: 32px; margin: 0 24px; position: relative; }
+@media (max-width: 700px) { .gh-sheet { margin: 0 10px; border-radius: 24px; } }
+
+.gh-heading-wrap { text-align: center; padding: 0 20px; }
+.gh-heading { font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 2.8vw, 38px); letter-spacing: -0.6px; color: #000; line-height: 1.15; }
+.gh-heading-sub { font-size: clamp(16px, 1.4vw, 19px); color: var(--text-secondary); margin-top: 14px; max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+/* Lavender outer frame + white inner card */
+.gh-frame { background: var(--frame); border-radius: 44px; padding: 22px; }
+.gh-frame.is-soft { background: var(--frame-soft); }
+.gh-frame.is-grey { background: var(--frame-grey); border-radius: 38px; padding: 20px; }
+.gh-frame-inner { background: #fff; border-radius: 26px; box-shadow: 0 2px 10px rgba(20, 20, 60, 0.04); position: relative; z-index: 2; }
+@media (max-width: 700px) { .gh-frame { border-radius: 30px; padding: 12px; } .gh-frame-inner { border-radius: 20px; } }
+
+/* Ring pill button */
+.ring-pill {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; color: #000; border: 0; cursor: pointer; text-decoration: none;
+  border-radius: 999px; box-shadow: 0 0 0 6px var(--frame), 0 8px 24px rgba(30, 30, 80, 0.05);
+  font-family: var(--font-display); font-weight: 700; white-space: nowrap;
+  transition: padding 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+.ring-pill-lg { font-size: clamp(19px, 1.75vw, 24px); padding: 20px 46px; min-height: 70px; }
+.ring-pill-sm { font-size: 15px; font-weight: 500; padding: 10px 22px; min-height: 42px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); }
+.ring-pill-icon {
+  width: 0; height: 0; border-radius: 50%; background: #000; display: grid; place-items: center;
+  overflow: hidden; margin-left: 0; flex-shrink: 0;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), height 0.45s cubic-bezier(0.16, 1, 0.3, 1), margin 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ring-pill-icon svg { width: 40%; height: 40%; }
+.ring-pill-lg:hover, .ring-pill-lg:focus-visible { padding-right: 10px; }
+.ring-pill-lg:hover .ring-pill-icon, .ring-pill-lg:focus-visible .ring-pill-icon { width: 66px; height: 66px; margin-left: 30px; margin-right: -14px; }
+.ring-pill-sm .ring-pill-icon { width: 34px; height: 34px; margin-left: 14px; margin-right: -12px; }
+
+/* Need something more */
+.need-more { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 0 24px; }
+.need-more-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.3px; }
+.need-more-text { font-size: clamp(17px, 1.75vw, 24px); color: var(--text-secondary); margin-top: 16px; line-height: 1.2; max-width: 480px; }
+@media (max-width: 760px) { .need-more { flex-direction: column; align-items: flex-start; } }
+
+/* Teal check dot used in lists */
+.teal-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--teal-ring); display: inline-grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+.teal-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }

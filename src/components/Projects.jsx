@@ -1,14 +1,10 @@
-import React, { useState, useLayoutEffect, useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { prefersReducedMotion } from '../lib/motion';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projects as allProjects } from '../data/projects';
+import { RingPill, SectionHeading } from './Kit';
 import './Projects.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
-// Typographic cover used when a project has no genuine screenshot yet.
+// Typographic cover used until a project has a genuine screenshot.
 export function ProjectCover({ project }) {
   return (
     <div className="project-cover" style={{ '--cover': project.accent }}>
@@ -19,88 +15,57 @@ export function ProjectCover({ project }) {
   );
 }
 
-export default function Projects({
-  items = allProjects,
-  kicker = 'SELECTED WORK',
-  title = 'Featured Projects',
-  footer = null,
-}) {
-  const [hoveredSlug, setHoveredSlug] = useState(null);
-  const sectionRef = useRef(null);
+function ProjectCard({ project }) {
+  const frameRef = useRef(null);
+  const [pill, setPill] = useState({ x: 0, y: 0, on: false });
 
-  useLayoutEffect(() => {
-    if (prefersReducedMotion()) return undefined;
-    const ctx = gsap.context(() => {
-      gsap.from('.project-item-block', {
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%', toggleActions: 'play none none none' },
-        y: 36,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'all',
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, [items]);
+  const move = (e) => {
+    const r = frameRef.current.getBoundingClientRect();
+    setPill({ x: e.clientX - r.left, y: e.clientY - r.top, on: true });
+  };
 
   return (
-    <section id="projects" ref={sectionRef} className="projects-grid-section">
-      <div className="container">
-        <div className="projects-section-header">
-          <span className="projects-kicker">{kicker}</span>
-          <h2 className="projects-section-title">{title}</h2>
+    <article className="project-card">
+      <Link
+        to={`/projects/${project.slug}`}
+        className="gh-frame is-grey project-frame"
+        ref={frameRef}
+        onMouseMove={move}
+        onMouseLeave={() => setPill((p) => ({ ...p, on: false }))}
+        aria-label={`${project.title}: ${project.caseStudy ? 'read case study' : 'view project'}`}
+      >
+        <div className="project-media">
+          {project.image ? (
+            <img src={project.image} alt="" loading="lazy" decoding="async" className={project.image.endsWith('.svg') ? 'is-diagram' : ''} />
+          ) : (
+            <ProjectCover project={project} />
+          )}
         </div>
+        <span className={`project-pill ${pill.on ? 'is-on' : ''}`} style={{ left: pill.x, top: pill.y }} aria-hidden="true">
+          View Project
+          <span className="project-pill-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+          </span>
+        </span>
+      </Link>
+      <span className="project-category">{project.category} · {project.status}</span>
+      <h3 className="project-title"><Link to={`/projects/${project.slug}`}>{project.title} - {project.short}</Link></h3>
+    </article>
+  );
+}
 
-        <div className="projects-two-col-grid">
-          {items.map((project) => (
-            <article
-              key={project.slug}
-              className="project-item-block"
-              onMouseEnter={() => setHoveredSlug(project.slug)}
-              onMouseLeave={() => setHoveredSlug(null)}
-            >
-              <div className="project-title-meta">
-                <div className="project-meta-top-row">
-                  <span className="project-tag-muted">{project.category}</span>
-                  <span className="project-meta-pills">
-                    <span className="project-status-tag">{project.status}</span>
-                    <span className="project-year-tag">{project.year}</span>
-                  </span>
-                </div>
-                <h3 className="project-display-name">
-                  <Link to={`/projects/${project.slug}`}>{project.title}</Link>
-                </h3>
-                <p className="project-tagline">{project.tagline}</p>
-              </div>
-
-              <Link to={`/projects/${project.slug}`} className="project-interactive-frame" tabIndex={-1} aria-hidden="true">
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt=""
-                    className={`project-preview-img ${project.image.endsWith('.svg') ? 'is-diagram' : ''}`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <ProjectCover project={project} />
-                )}
-                <div className={`project-hover-pill ${hoveredSlug === project.slug ? 'visible' : ''}`}>
-                  <span className="view-project-label">{project.caseStudy ? 'Read case study' : 'View project'}</span>
-                  <span className="view-project-arrow-circle">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </span>
-                </div>
-              </Link>
-            </article>
-          ))}
-        </div>
-        {footer}
+export default function Projects({ items = allProjects, heading = 'Projects', showMore = false, id = 'projects' }) {
+  return (
+    <section id={id} className="projects-section">
+      {heading && <SectionHeading>{heading}</SectionHeading>}
+      <div className="projects-grid">
+        {items.map((p) => <ProjectCard key={p.slug} project={p} />)}
       </div>
+      {showMore && (
+        <div className="projects-more">
+          <RingPill label="View More" icon="arrow-dl" to="/projects" />
+        </div>
+      )}
     </section>
   );
 }

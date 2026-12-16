@@ -6,19 +6,11 @@ import usePageMeta from '../hooks/usePageMeta';
 
 export default function ProjectsPage() {
   usePageMeta('Projects', 'Case studies and projects by Victor Awolola: ExamOS, TNGImpact, an AI reliability lab, Catazet AI and more.');
-  const studies = projects.filter((p) => p.caseStudy);
-  const more = projects.filter((p) => !p.caseStudy);
-
   return (
     <>
-      <PageHeader
-        kicker="WORK"
-        title="Projects"
-        intro="Each project is labelled with where it really stands: completed, working prototype or in development."
-        toy="/images/orange_pyramid_4.png"
-      />
-      <Projects items={studies} kicker="CASE STUDIES" title="In depth" />
-      <Projects items={more} kicker="MORE WORK" title="Shorter projects" />
+      <PageHeader title="Projects" intro="Every project is labelled with where it really stands: completed, working prototype or in development." />
+      <Projects id="case-studies" heading="Case Studies" items={projects.filter((p) => p.caseStudy)} />
+      <Projects id="more-work" heading="More Work" items={projects.filter((p) => !p.caseStudy)} />
       <CtaBand />
     </>
   );

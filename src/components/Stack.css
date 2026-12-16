@@ -1,171 +1,34 @@
-/* Clean, Modern, Still Stack Grid Matching Cohesion's Editorial Look */
+.stack-section { position: relative; background: var(--canvas-base); padding: 120px 24px 140px; overflow: hidden; }
+.stack-backdrop { position: sticky; top: 22vh; height: 0; display: flex; justify-content: center; z-index: 0; pointer-events: none; }
+.stack-backdrop img { width: clamp(260px, 36vw, 520px); filter: hue-rotate(205deg) saturate(0.75) brightness(1.08); animation: stackSpin 26s linear infinite; opacity: 0.95; }
+@keyframes stackSpin { to { transform: rotate(360deg); } }
 
-.stack-viewport-section {
-  position: relative;
-  width: 100%;
-  background-color: #FFFFFF;
-  padding: 130px 24px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.stack-grid { position: relative; z-index: 1; max-width: 1190px; margin: 80px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3.4vw, 46px); }
+.stack-frame { padding: 20px; }
+.stack-card { position: relative; width: 100%; aspect-ratio: 322 / 337; background: none; border: 0; padding: 0; cursor: pointer; perspective: 1200px; font: inherit; color: inherit; display: block; }
+.stack-face {
+  position: absolute; inset: 0; border-radius: 22px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 10px rgba(20, 20, 60, 0.04);
 }
-
-.stack-section-header {
-  position: relative;
-  z-index: 5;
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 56px auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.stack-back { transform: rotateY(180deg); padding: 28px; text-align: center; gap: 14px; }
+.stack-card.is-flipped .stack-front { transform: rotateY(-180deg); }
+.stack-card.is-flipped .stack-back { transform: rotateY(0deg); }
+.stack-logo { width: 36%; height: auto; }
+.stack-name { font-family: var(--font-display); font-weight: 500; font-size: clamp(18px, 1.9vw, 26px); color: #111; margin-top: 18px; }
+.stack-back-name { font-family: var(--font-display); font-weight: 600; font-size: clamp(18px, 1.7vw, 24px); }
+.stack-back-text { font-size: clamp(14px, 1.25vw, 17px); color: #555; line-height: 1.45; }
+.stack-hint {
+  position: absolute; left: 50%; bottom: -16px; transform: translate(-50%, 6px) scale(0.9); opacity: 0;
+  background: #fff; border-radius: 999px; padding: 9px 22px; font-size: 14px; font-weight: 500; color: #111;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); transition: opacity 0.25s ease, transform 0.3s ease; z-index: 3; white-space: nowrap;
 }
-
-.stack-kicker {
-  font-family: var(--font-display, -apple-system, sans-serif);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  color: var(--accent-primary, #7546D8);
-  text-transform: uppercase;
-}
-
-.stack-section-title {
-  font-family: var(--font-display, -apple-system, sans-serif);
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 800;
-  letter-spacing: -1.2px;
-  color: #111111;
-  margin: 0;
-}
-
-/* Background Rotating 3D Object */
-.stack-3d-backdrop {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.stack-center-toy.rotating-cube {
-  width: clamp(260px, 32vw, 420px);
-  filter: drop-shadow(0 25px 60px rgba(0, 0, 0, 0.12));
-  opacity: 0.8;
-  animation: rotateBackdrop 28s linear infinite;
-  transform-origin: center center;
-  will-change: transform;
-}
-
-@keyframes rotateBackdrop {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* 3-Column Bento Grid */
-.stack-bento-grid {
-  position: relative;
-  z-index: 5;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-/* Solid Non-Flipping Cards (Completely Still) */
-.stack-solid-card {
-  position: relative;
-  background: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 24px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-  padding: 32px 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 230px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-/* Subtle, standard tactile hover (no perpetual floating) */
-.stack-solid-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.07);
-  border-color: rgba(0, 0, 0, 0.14);
-}
-
-.stack-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.stack-icon-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: #F8F9FA;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.stack-card-role {
-  font-family: var(--font-display, -apple-system, sans-serif);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: #888888;
-}
-
-.stack-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.stack-card-title {
-  font-family: var(--font-display, -apple-system, sans-serif);
-  font-size: 20px;
-  font-weight: 700;
-  color: #111111;
-  letter-spacing: -0.4px;
-  margin: 0;
-}
-
-.stack-card-desc {
-  font-family: var(--font-body, -apple-system, sans-serif);
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #555555;
-  margin: 0;
-}
-
-@media (max-width: 860px) {
-  .stack-bento-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
-}
-
-@media (max-width: 580px) {
-  .stack-bento-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .stack-solid-card {
-    min-height: auto;
-    padding: 24px 20px;
-  }
+.stack-card:hover .stack-hint, .stack-card:focus-visible .stack-hint { opacity: 1; transform: translate(-50%, 0) scale(1); }
+@media (max-width: 760px) {
+  .stack-section { padding: 90px 12px 100px; }
+  .stack-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 48px; }
+  .stack-frame { padding: 10px; border-radius: 26px; }
+  .stack-face { border-radius: 16px; }
+  .stack-back { padding: 14px; }
+  .stack-hint { display: none; }
 }
