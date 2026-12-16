@@ -1,104 +1,86 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import './Navbar.css';
 
+const navLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Projects', to: '/projects' },
+  { label: 'Services', to: '/services' },
+  { label: 'Teaching', to: '/teaching' },
+  { label: 'Contact', to: '/contact' },
+];
+
+const drawerLinks = [...navLinks.slice(0, 5), { label: 'Testimonials', to: '/testimonials' }, navLinks[5]];
+
 export default function Navbar({ onOpenContact }) {
-  const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  // Close the drawer whenever the page changes.
+  useEffect(() => setMobileMenuOpen(false), [pathname]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['home', 'about', 'stack', 'services', 'projects', 'contact'];
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 250 && rect.bottom >= 250) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { label: 'Home', href: '#home', id: 'home' },
-    { label: 'About', href: '#about', id: 'about' },
-    { label: 'Stack', href: '#stack', id: 'stack' },
-    { label: 'Services', href: '#services', id: 'services' },
-    { label: 'Projects', href: '#projects', id: 'projects' },
-    { label: 'Contact', href: '#contact', id: 'contact' },
-  ];
-
-  const handleLinkClick = (e, link) => {
-    if (link.id === 'contact') {
-      e.preventDefault();
-      onOpenContact();
-    }
-    setActiveSection(link.id);
-    setMobileMenuOpen(false);
-  };
+    if (!mobileMenuOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setMobileMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
 
   return (
     <>
       <header className="navbar-container">
-        {/* Main Nav Pill */}
-        <nav className="navbar-main-pill">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                className={`navbar-item ${isActive ? 'is-active' : ''}`}
-                onClick={(e) => handleLinkClick(e, link)}
-              >
-                {link.label}
-              </a>
-            );
-          })}
+        <nav className="navbar-main-pill" aria-label="Main">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              className={({ isActive }) => `navbar-item ${isActive ? 'is-active' : ''}`}
+            >
+              {link.label}
+            </NavLink>
+          ))}
 
-          {/* Mobile hamburger icon inside pill on mobile */}
           <button
             className="navbar-mobile-toggle"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </nav>
 
-        {/* Separate Standalone Sign Up Pill */}
         <button className="navbar-signup-pill" onClick={onOpenContact}>
-          Sign Up
+          Let’s talk
         </button>
       </header>
 
-      {/* Mobile Drawer */}
-      <div className={`mobile-drawer-backdrop ${mobileMenuOpen ? 'is-open' : ''}`} onClick={() => setMobileMenuOpen(false)}>
+      <div
+        className={`mobile-drawer-backdrop ${mobileMenuOpen ? 'is-open' : ''}`}
+        onClick={() => setMobileMenuOpen(false)}
+      >
         <div className="mobile-drawer-content" onClick={(e) => e.stopPropagation()}>
           <div className="mobile-drawer-top">
             <span className="mobile-drawer-brand">Menu</span>
-            <button className="mobile-drawer-close" onClick={() => setMobileMenuOpen(false)}>
+            <button className="mobile-drawer-close" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu">
               <X size={22} />
             </button>
           </div>
-          <div className="mobile-drawer-nav">
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                className={`mobile-drawer-link ${activeSection === link.id ? 'active' : ''}`}
-                onClick={(e) => handleLinkClick(e, link)}
+          <nav className="mobile-drawer-nav" aria-label="Mobile">
+            {drawerLinks.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === '/'}
+                className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}
               >
                 {link.label}
-              </a>
+              </NavLink>
             ))}
-          </div>
+          </nav>
           <button
             className="mobile-drawer-signup"
             onClick={() => {
@@ -106,7 +88,7 @@ export default function Navbar({ onOpenContact }) {
               onOpenContact();
             }}
           >
-            Sign Up
+            Let’s talk
           </button>
         </div>
       </div>

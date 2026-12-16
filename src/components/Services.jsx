@@ -8,33 +8,39 @@ gsap.registerPlugin(ScrollTrigger);
 const servicesChapters = [
   {
     num: '01',
-    title: 'Web & Frontend Engineering',
-    desc: 'Modern, responsive web applications built with React, JavaScript, HTML5/CSS3, and GSAP. Focused on clean semantic markup, component-driven architecture, smooth micro-interactions, and high performance across desktop and mobile screens.',
+    title: 'Full-Stack Web Development',
+    desc: 'Complete web applications from interface to database: React front ends, Node.js or PHP backends, MySQL, authentication, payments and deployment with CI.',
     toy: '/images/orange_pyramid_4.png'
   },
   {
     num: '02',
-    title: 'Backend & Database Systems',
-    desc: 'Server-side web development using PHP, Node.js, Express, and MySQL. Designing relational database schemas, RESTful APIs, secure authentication flows, and data management pipelines that power resilient web products.',
+    title: 'Backend & API Development',
+    desc: 'REST APIs, relational schema design, background jobs and queues, payment verification, and security basics done properly: rate limiting, CSRF, validation and logging.',
     toy: '/images/blue_cylinder_6.png'
   },
   {
     num: '03',
-    title: 'UI/UX & Digital Product Design',
-    desc: 'Crafting intuitive user interfaces and tactile user experiences in Figma. From initial wireframing and user journey mapping to design systems, component tokens, and interactive clickable prototypes ready for developer handoff.',
-    toy: '/images/green_element_8.png'
+    title: 'Applied AI Integration & Automation',
+    desc: 'Retrieval-augmented features grounded in your own documents, LLM function calling over your data, retries and fallbacks, and an evaluation set so you can see whether it actually works.',
+    toy: '/images/purple_sphere_5.png'
   },
   {
     num: '04',
-    title: 'Brand Identity & Visual Design',
-    desc: 'Creating memorable brand systems, logo identities, visual guidelines, vector assets, and marketing graphics with Adobe Photoshop, Illustrator, and Canva. Communicating clarity, personality, and technical craft.',
-    toy: '/images/turquoise_star_7.png'
+    title: 'UI/UX & Product Design',
+    desc: 'User flows, wireframes, design systems and clickable Figma prototypes, designed with the build in mind so handoff to development is clean.',
+    toy: '/images/green_element_8.png'
   },
   {
     num: '05',
-    title: 'Technology Training & Mentorship',
-    desc: 'Practical, project-based programming and UI/UX instruction through GHD Learn and Classic System Infotech / FUTA CRC. Including the "Idea to Motion" AI-assisted video creation masterclass, empowering creators with practical tech skills.',
-    toy: '/images/purple_sphere_5.png'
+    title: 'Graphic Design & Creative Technology',
+    desc: 'Brand assets, flyers and campaign graphics in Photoshop and Illustrator, including scripted automation that produces editable, layered files.',
+    toy: '/images/turquoise_star_7.png'
+  },
+  {
+    num: '06',
+    title: 'Technical Training & Mentoring',
+    desc: 'Project-based teaching in full-stack JavaScript, web fundamentals and UI/UX, for individuals, cohorts and teams.',
+    toy: '/images/yellow_cube_9.png'
   }
 ];
 
@@ -107,7 +113,7 @@ export default function Services() {
                   <p className="service-body-copy">{srv.desc}</p>
                   {srv.toy && (
                     <div className="service-floating-toy">
-                      <img src={srv.toy} alt={`Service ${srv.num} 3D element`} />
+                      <img src={srv.toy} alt="" />
                     </div>
                   )}
                 </div>

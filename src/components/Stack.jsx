@@ -8,9 +8,9 @@ gsap.registerPlugin(ScrollTrigger);
 const stackItems = [
   {
     id: 'react',
-    name: 'React',
-    role: 'Frontend Framework',
-    desc: 'Component architecture, reactive state management, custom hooks, and modern frontend application logic.',
+    name: 'React & JavaScript',
+    role: 'Front end',
+    desc: 'Component architecture, state and hooks, modern JavaScript, and GSAP motion for responsive interfaces.',
     icon: (
       <svg width="28" height="28" viewBox="-11.5 -10.23174 23 20.46348" fill="none">
         <circle cx="0" cy="0" r="2.05" fill="#61DAFB" />
@@ -23,23 +23,23 @@ const stackItems = [
     )
   },
   {
-    id: 'javascript',
-    name: 'JavaScript & GSAP',
-    role: 'Interactivity & Motion',
-    desc: 'ES6+ JavaScript, DOM orchestration, high-performance scroll triggers, and fluid micro-interactions with GSAP.',
+    id: 'ai',
+    name: 'Applied AI',
+    role: 'Retrieval & LLM APIs',
+    desc: 'Retrieval-augmented generation, embeddings, Pinecone, function calling, retries and offline evaluation.',
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-        <rect width="24" height="24" rx="4" fill="#F7DF1E" />
-        <path d="M7 16.5C7.5 17.5 8.5 18 10 18C11.5 18 12.5 17 12.5 15.5C12.5 14 11.5 13.5 10 13L9 12.5C7.5 12 6.5 11 6.5 9.5C6.5 7.5 8 6 10.5 6C12 6 13 6.8 13.5 8L11.5 9C11.2 8.3 10.8 8 10.2 8C9.5 8 9 8.5 9 9.2C9 9.8 9.5 10.2 10.5 10.6L11.5 11C13.2 11.7 14.5 12.8 14.5 15C14.5 17.2 12.8 19 10 19C8 19 6.8 18 6 16.5L7 16.5Z" fill="#000000" />
-        <path d="M16 6V15C16 17 15 18 13.5 18.5V16.8C14 16.5 14.2 16 14.2 15V6H16Z" fill="#000000" />
+        <rect width="24" height="24" rx="6" fill="#14082E" />
+        <path d="M12 5l1.6 4.4L18 11l-4.4 1.6L12 17l-1.6-4.4L6 11l4.4-1.6L12 5z" fill="#B98AF5" />
+        <circle cx="18" cy="6" r="1.4" fill="#66FFD9" />
       </svg>
     )
   },
   {
     id: 'php',
     name: 'PHP & MySQL',
-    role: 'Backend & Databases',
-    desc: 'Server-side application logic, relational database schemas, user authentication, and robust backend CRUD workflows.',
+    role: 'Backend & databases',
+    desc: 'Object-oriented PHP, relational schemas, authentication, payments (Paystack) and secure admin workflows.',
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
         <rect width="24" height="24" rx="4" fill="#777BB4" />
@@ -51,7 +51,7 @@ const stackItems = [
     id: 'node',
     name: 'Node.js & Express',
     role: 'APIs & Services',
-    desc: 'REST API architectures, asynchronous runtime operations, middleware pipelines, and npm toolchain integration.',
+    desc: 'REST APIs, Prisma, background jobs with Redis and BullMQ, and real-time updates with Socket.IO.',
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
         <path d="M12 2L21 7.2V16.8L12 22L3 16.8V7.2L12 2Z" fill="#339933" />
@@ -77,9 +77,9 @@ const stackItems = [
   },
   {
     id: 'creative',
-    name: 'Adobe Suite & AI Video',
-    role: 'Visual Design & Motion',
-    desc: 'Photoshop, Illustrator, CapCut, and AI video workflows (\'Idea to Motion\') for brand identities and visual motion.',
+    name: 'Photoshop & Creative Tools',
+    role: 'Visual design & automation',
+    desc: 'Photoshop, Illustrator and CapCut, plus scripted Photoshop automation that outputs editable layered designs.',
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
         <rect width="24" height="24" rx="4" fill="#001E36" stroke="#31A8FF" strokeWidth="1" />

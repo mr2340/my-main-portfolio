@@ -443,3 +443,11 @@
     font-size: 12px;
   }
 }
+
+/* Monogram front face (shown until a real portrait is supplied) */
+.avatar-card-front.is-monogram { align-items: center; }
+.hero-monogram { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #fff; }
+.hero-monogram-letters { font-family: var(--font-display); font-weight: 900; font-size: clamp(110px, 11vw, 150px); line-height: 0.9; letter-spacing: -6px; }
+.hero-monogram-caption { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; opacity: 0.85; }
+.hero-statement { font-family: var(--font-display); font-size: clamp(17px, 1.6vw, 20px); font-weight: 600; color: #1a1a1a; max-width: 560px; margin: 12px auto 0; line-height: 1.4; letter-spacing: -0.3px; }
+.hero-status-dot { width: 10px; height: 10px; border-radius: 50%; background: #00CC99; box-shadow: 0 0 0 4px rgba(0, 204, 153, 0.18); }

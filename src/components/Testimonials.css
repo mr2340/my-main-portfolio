@@ -190,3 +190,11 @@
   }
 }
 
+
+.testimonial-card { margin: 0; }
+.testimonial-initials {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-purple-light); color: var(--accent-purple);
+  font-family: var(--font-display); font-weight: 800; font-size: 15px; flex-shrink: 0;
+}

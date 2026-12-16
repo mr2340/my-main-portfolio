@@ -8,41 +8,38 @@ export default function Pricing({ onOpenContact }) {
   const tracks = [
     {
       id: 'engineering',
-      name: 'Software & Web Engineering',
+      name: 'Software & AI Engineering',
       badge: 'DEVELOPMENT',
-      subtitle: 'Modern front-to-back web applications, responsive architectures, and database systems',
-      modelText: isFullTimeMode ? 'Full-Time / Contract' : 'Per Project Scope',
-      modelNote: isFullTimeMode ? 'Open for full-time & remote roles' : 'Milestone-based delivery',
+      subtitle: 'Web applications, backends and APIs, and AI features grounded in your own data',
+      modelText: isFullTimeMode ? 'Full-time or contract' : 'Quoted per project',
+      modelNote: isFullTimeMode ? 'Open to remote roles' : 'Scope first, then a written quote and milestones',
       features: [
-        'React, JavaScript & HTML5/CSS3 frontend architecture',
-        'Responsive mobile-first layouts across all screen sizes',
-        'PHP & Node.js backend logic and REST API endpoints',
-        'MySQL database schema modeling and data queries',
-        'GSAP fluid micro-animations & scroll interactions',
-        'Git & GitHub version control and clean modular code',
-        'Technical documentation and post-launch handoff',
+        'React front ends, responsive on every screen size',
+        'Node.js or PHP backends, REST APIs and MySQL schemas',
+        'Payments, authentication and admin dashboards',
+        'Retrieval-augmented AI features with fallbacks and retries',
+        'An evaluation set for AI features before launch',
+        'Git-based workflow, CI deploys and clear documentation',
       ],
-      cta: 'Discuss Engineering Project',
+      cta: 'Request a quotation',
       highlighted: false,
     },
     {
       id: 'product-design',
-      name: 'UI/UX Design & Education',
-      badge: 'DESIGN & GHD LEARN',
-      subtitle: 'Interface design sprints, clickable Figma prototypes, and practical tech training',
-      modelText: isFullTimeMode ? 'Design Lead / Instructor' : 'Sprint / Cohort Basis',
-      modelNote: isFullTimeMode ? 'Dedicated product & team support' : 'Flexible sprint cycles',
+      name: 'Design & Training',
+      badge: 'DESIGN & TEACHING',
+      subtitle: 'Interface design, brand graphics and practical technology training',
+      modelText: isFullTimeMode ? 'Design or instructor role' : 'Quoted per sprint or cohort',
+      modelNote: isFullTimeMode ? 'Dedicated product and team support' : 'Fixed scope, agreed in writing',
       features: [
-        'Complete UI/UX design and wireframing in Figma',
-        'Interactive clickable prototypes for stakeholder testing',
-        'Design systems, typography scales & token handoff',
-        'Brand identity and vector graphics (Photoshop & Illustrator)',
-        'GHD Learn: Practical web development training sessions',
-        'Idea to Motion: AI-assisted video creation workflows',
-        '1-on-1 mentorship and tailored learner curriculum',
-        'Direct collaborative communication and rapid iterations',
+        'UI/UX design, wireframes and Figma prototypes',
+        'Design systems and developer-ready handoff',
+        'Brand assets and campaign graphics in Photoshop and Illustrator',
+        'Full-stack JavaScript and web fundamentals training',
+        'One-to-one mentoring and cohort teaching',
+        'Curriculum built around real projects',
       ],
-      cta: 'Start Design Sprint / Training',
+      cta: 'Request a quotation',
       highlighted: true,
     },
   ];
@@ -53,9 +50,9 @@ export default function Pricing({ onOpenContact }) {
         {/* Header */}
         <div className="pricing-header">
           <span className="pill-badge">WAYS TO COLLABORATE</span>
-          <h2 className="pricing-title">Flexible Engagement Models</h2>
+          <h2 className="pricing-title">Ways to work together</h2>
           <p className="pricing-subtitle">
-            Whether you are looking to hire a dedicated developer/designer, commission a tailored digital product, or enroll in practical tech training.
+            Prices depend on scope, so every engagement starts with a short conversation and a written quotation.
           </p>
 
           {/* Engagement Mode Toggle */}
@@ -64,13 +61,13 @@ export default function Pricing({ onOpenContact }) {
               className={`billing-btn ${!isFullTimeMode ? 'active' : ''}`}
               onClick={() => setIsFullTimeMode(false)}
             >
-              Project & Sprint Scope
+              Projects & sprints
             </button>
             <button
               className={`billing-btn ${isFullTimeMode ? 'active' : ''}`}
               onClick={() => setIsFullTimeMode(true)}
             >
-              Full-Time & Dedicated Roles
+              Full-time & contract roles
               <span className="save-badge">Open</span>
             </button>
           </div>
@@ -108,7 +105,7 @@ export default function Pricing({ onOpenContact }) {
               </div>
 
               <div className="pricing-features-list">
-                <h4 className="features-headline">Core focus & deliverables:</h4>
+                <h4 className="features-headline">What this covers:</h4>
                 {track.features.map((feat, fIdx) => (
                   <div key={fIdx} className="feature-item">
                     <div className="feature-check-circle">
@@ -127,7 +124,7 @@ export default function Pricing({ onOpenContact }) {
                   <span>{track.cta}</span>
                   <ArrowRight size={16} />
                 </button>
-                <span className="guarantee-note">Direct communication, transparent scope, and dependable delivery</span>
+                <span className="guarantee-note">No fixed price list: you get a quote for your actual scope.</span>
               </div>
             </div>
           ))}

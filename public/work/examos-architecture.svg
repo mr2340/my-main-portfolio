@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="1200" height="750" fill="#F7F5FC"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7546D8"/></marker></defs>
+<text x="60" y="70" font-size="30" font-weight="800" fill="#14082E">ExamOS retrieval pipeline</text>
+<text x="60" y="102" font-size="17" fill="#5B5670">Diagram drawn from backend/services/examAiPipeline.js and bluesMindsService.js</text>
+<text x="60" y="160" font-size="14" font-weight="700" fill="#7546D8" letter-spacing="2">INGEST</text>
+<g font-size="16" fill="#14082E">
+<rect x="60" y="178" width="230" height="96" rx="16" fill="#fff" stroke="#E2DCF2"/><text x="80" y="214" font-weight="700">Student uploads</text><text x="80" y="242" fill="#5B5670">notes / PDFs → text</text>
+<rect x="340" y="178" width="250" height="96" rx="16" fill="#fff" stroke="#E2DCF2"/><text x="360" y="214" font-weight="700">Recursive splitter</text><text x="360" y="242" fill="#5B5670">1,500 chars · 200 overlap</text>
+<rect x="640" y="178" width="240" height="96" rx="16" fill="#fff" stroke="#E2DCF2"/><text x="660" y="214" font-weight="700">Embeddings</text><text x="660" y="242" fill="#5B5670">text-embedding-3-small</text>
+<rect x="930" y="160" width="220" height="60" rx="14" fill="#14082E"/><text x="950" y="197" fill="#fff" font-weight="700">Pinecone index</text>
+<rect x="930" y="232" width="220" height="60" rx="14" fill="#fff" stroke="#E2DCF2"/><text x="950" y="269" font-weight="700">MySQL chunk copy</text>
+</g>
+<g stroke="#7546D8" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M290 226H336"/><path d="M590 226H636"/><path d="M880 210L926 192"/><path d="M880 242L926 260"/></g>
+<text x="60" y="360" font-size="14" font-weight="700" fill="#7546D8" letter-spacing="2">GENERATE (per topic)</text>
+<g font-size="16" fill="#14082E">
+<rect x="60" y="378" width="230" height="110" rx="16" fill="#fff" stroke="#E2DCF2"/><text x="80" y="416" font-weight="700">Embed topic name</text><text x="80" y="444" fill="#5B5670">same embedding model</text>
+<rect x="340" y="378" width="300" height="110" rx="16" fill="#14082E"/><text x="360" y="416" fill="#fff" font-weight="700">Vector search</text><text x="360" y="444" fill="#CFC4F2">topK 3, filtered to the</text><text x="360" y="466" fill="#CFC4F2">student’s workspaceId</text>
+<rect x="340" y="560" width="300" height="110" rx="16" fill="#FFF6E5" stroke="#F2C66B"/><text x="360" y="598" font-weight="700">Keyword fallback</text><text x="360" y="626" fill="#6B5520">if Pinecone is missing or fails:</text><text x="360" y="648" fill="#6B5520">score MySQL chunks, take top 3</text>
+<rect x="690" y="378" width="230" height="110" rx="16" fill="#fff" stroke="#E2DCF2"/><text x="710" y="416" font-weight="700">Prompt guard</text><text x="710" y="444" fill="#5B5670">context wrapped in</text><text x="710" y="466" fill="#5B5670">&lt;untrusted_context&gt;</text>
+<rect x="970" y="378" width="180" height="110" rx="16" fill="#7546D8"/><text x="990" y="416" fill="#fff" font-weight="700">LLM call</text><text x="990" y="444" fill="#EDE6FF">quizzes, flashcards,</text><text x="990" y="466" fill="#EDE6FF">study plan</text>
+<rect x="690" y="560" width="460" height="110" rx="16" fill="#fff" stroke="#E2DCF2"/><text x="710" y="598" font-weight="700">Reliability around every model call</text><text x="710" y="626" fill="#5B5670">rotates across up to 6 API keys · max 5 attempts</text><text x="710" y="648" fill="#5B5670">exponential backoff (2^n × 2 s) on 429 / network / JSON errors</text>
+</g>
+<g stroke="#7546D8" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M290 433H336"/><path d="M640 433H686"/><path d="M920 433H966"/><path d="M1060 488V556"/></g>
+<g stroke="#D9A43A" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#a)"><path d="M490 488V556"/><path d="M640 615C670 615 670 470 686 460"/></g>
+<text x="500" y="530" font-size="13" fill="#9A7420">on failure / no index</text>
+</svg>

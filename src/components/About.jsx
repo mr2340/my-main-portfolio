@@ -3,13 +3,13 @@ import './About.css';
 
 const aboutQuotes = [
   {
-    text: "Greetings! I'm Awolola Victor Ayomide, professionally known as GRAPHIC HEART. My work sits at the intersection of software development, product design, visual communication, and technology education. I approach every project with creative curiosity, engineering discipline, and a drive to build meaningful digital experiences."
+    text: "I'm Victor Awolola, and I work as Graphic Heart. I studied Computer Science at Federal Polytechnic Ile-Oluji, where I earned a National Diploma and learned that I like building things people actually use."
   },
   {
-    text: "My technical foundation was built studying Computer Science at Federal Polytechnic Ile-Oluji, Ondo State, Nigeria, where I completed my National Diploma (ND) programme and final defence. I am continuously advancing my academic and technical journey toward further studies in Software Engineering."
+    text: "Since November 2024 I have built and maintained the website and admin platform of TNGImpact, a youth-development nonprofit in Ile-Ife: registrations, payments, security and deployments, as the only developer."
   },
   {
-    text: "As founder of GHD Studio (spanning GHD Agency and GHD Learn) and a technology educator contributing to programming and UI/UX instruction at Classic System Infotech / FUTA CRC, my toolkit bridges React, PHP, MySQL, and Node.js with Figma, Adobe Creative tools, and emerging AI creative workflows."
+    text: "Today I build applied AI: ExamOS, a retrieval-based study platform, and an evaluation lab that measured my own chatbot honestly. I also design products and teach full-stack JavaScript to the next set of builders."
   }
 ];
 
@@ -22,12 +22,12 @@ export default function About({ onOpenContact }) {
       <div className="about-toys-layer" aria-hidden="true">
         <img
           src="/images/purple_cube_10.png"
-          alt="Purple Cube 3D"
+          alt=""
           className="about-toy about-purple-cube"
         />
         <img
           src="/images/blue_pyramid_11.png"
-          alt="Blue Pyramid 3D"
+          alt=""
           className="about-toy about-blue-pyramid"
         />
       </div>
@@ -48,7 +48,7 @@ export default function About({ onOpenContact }) {
           onMouseEnter={() => setIsBtnHovered(true)}
           onMouseLeave={() => setIsBtnHovered(false)}
         >
-          <span className="cv-label">Read My CV</span>
+          <span className="cv-label">Request my CV</span>
           <span className={`cv-icon-circle ${isBtnHovered ? 'visible' : ''}`}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>

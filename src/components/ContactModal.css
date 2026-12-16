@@ -157,3 +157,7 @@
   }
 }
 
+
+.contact-form-note { font-size: 13px; color: #777; text-align: center; margin-top: 4px; }
+.success-text a { color: var(--accent-purple); font-weight: 600; overflow-wrap: anywhere; }
+.success-state-container .btn-secondary { margin-top: 18px; }

@@ -1,14 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { site } from '../data/site';
 import './Hero.css';
 
-const SKILL_TAGS = [
-  'Software Developer',
-  'UI/UX & Product Designer',
-  'Creative Technologist',
-  'Technology Educator',
-  'Founder, GHD Studio'
-];
+const SKILL_TAGS = site.roles;
 
 export default function Hero({ onOpenContact }) {
   const heroRef = useRef(null);
@@ -61,42 +56,42 @@ export default function Hero({ onOpenContact }) {
         {/* Top-Left: Orange Pyramid */}
         <img
           src="/images/orange_pyramid_4.png"
-          alt="Orange Pyramid 3D"
+          alt=""
           className="hero-toy toy-orange-pyramid"
         />
 
         {/* Mid-Left: Purple Sphere */}
         <img
           src="/images/purple_sphere_5.png"
-          alt="Purple Sphere 3D"
+          alt=""
           className="hero-toy toy-purple-sphere"
         />
 
         {/* Bottom-Left: Blue Cylinder */}
         <img
           src="/images/blue_cylinder_6.png"
-          alt="Blue Cylinder 3D"
+          alt=""
           className="hero-toy toy-blue-cylinder"
         />
 
         {/* Top-Right: Turquoise Star */}
         <img
           src="/images/turquoise_star_7.png"
-          alt="Turquoise Star 3D"
+          alt=""
           className="hero-toy toy-turquoise-star"
         />
 
         {/* Mid-Right: Lime Green Element */}
         <img
           src="/images/green_element_8.png"
-          alt="Lime Green Element 3D"
+          alt=""
           className="hero-toy toy-green-element"
         />
 
         {/* Bottom-Right: Yellow Cube */}
         <img
           src="/images/yellow_cube_9.png"
-          alt="Yellow Cube 3D"
+          alt=""
           className="hero-toy toy-yellow-cube"
         />
       </div>
@@ -108,8 +103,11 @@ export default function Hero({ onOpenContact }) {
           <h1 className="hero-name-title">
             Hi, I'm <span className="hero-name-italic">Victor!</span>
           </h1>
-          <p className="hero-subtitle keyframe-fade">
+          <p className="hero-subtitle keyframe-fade" aria-live="polite">
             {SKILL_TAGS[tagIndex]}
+          </p>
+          <p className="hero-statement">
+            I build software, explore applied AI, design digital experiences and teach technology.
           </p>
         </div>
 
@@ -125,12 +123,15 @@ export default function Hero({ onOpenContact }) {
         >
           <div className={`hero-avatar-flipper-card ${isFlipped ? 'is-flipped' : ''}`}>
             {/* Front Face: Brand Purple squircle with portrait */}
-            <div className="avatar-card-face avatar-card-front">
-              <img
-                src="/images/lary_bronx_3.png"
-                alt="Graphic Heart — Awolola Victor Ayomide"
-                className="hero-avatar-photo"
-              />
+            <div className={`avatar-card-face avatar-card-front ${site.portrait ? '' : 'is-monogram'}`}>
+              {site.portrait ? (
+                <img src={site.portrait} alt={site.name} className="hero-avatar-photo" />
+              ) : (
+                <div className="hero-monogram" aria-label={site.name}>
+                  <span className="hero-monogram-letters">VA</span>
+                  <span className="hero-monogram-caption">{site.brand}</span>
+                </div>
+              )}
             </div>
 
             {/* Back Face: Clean White squircle with spinning circular stamp badge */}
@@ -144,7 +145,7 @@ export default function Hero({ onOpenContact }) {
                   />
                   <text className="back-stamp-text">
                     <textPath href="#heroStampPath" startOffset="0%">
-                      GRAPHIC HEART • AWOLOLA VICTOR AYOMIDE •
+                      GRAPHIC HEART • VICTOR AWOLOLA • GRAPHIC HEART •
                     </textPath>
                   </text>
                 </svg>
@@ -161,12 +162,8 @@ export default function Hero({ onOpenContact }) {
 
         {/* Social Proof Collaborations Row */}
         <div className="hero-social-proof">
-          <div className="hero-client-avatars">
-            <img src="/images/variant_1_0.svg" alt="Collaborator 1" className="client-avatar-dot" />
-            <img src="/images/variant_1_1.svg" alt="Collaborator 2" className="client-avatar-dot" />
-            <img src="/images/variant_1_2.svg" alt="Collaborator 3" className="client-avatar-dot" />
-          </div>
-          <span className="hero-clients-label">Open for Collaborations & Roles</span>
+          <span className="hero-status-dot" aria-hidden="true" />
+          <span className="hero-clients-label">Open to remote roles and collaborations</span>
         </div>
 
         {/* Primary CTA Button with Spring Action Arrow Icon */}

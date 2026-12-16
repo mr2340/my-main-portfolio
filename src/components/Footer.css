@@ -138,3 +138,7 @@
     align-items: flex-start;
   }
 }
+
+button.footer-nav-anchor { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.footer-nav-anchor { overflow-wrap: anywhere; }
+.footer-monumental-text { display: block; }
