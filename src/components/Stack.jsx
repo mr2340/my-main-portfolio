@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { prefersReducedMotion } from '../lib/motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Stack.css';
 
@@ -93,6 +94,7 @@ export default function Stack() {
   const sectionRef = useRef(null);
 
   useLayoutEffect(() => {
+    if (prefersReducedMotion()) return undefined;
     const ctx = gsap.context(() => {
       // Clean scroll entrance: each card slides up smoothly one-by-one as user scrolls into the section
       gsap.from('.stack-solid-card', {

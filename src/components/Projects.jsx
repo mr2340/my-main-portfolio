@@ -1,6 +1,7 @@
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
+import { prefersReducedMotion } from '../lib/motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projects as allProjects } from '../data/projects';
 import './Projects.css';
@@ -28,6 +29,7 @@ export default function Projects({
   const sectionRef = useRef(null);
 
   useLayoutEffect(() => {
+    if (prefersReducedMotion()) return undefined;
     const ctx = gsap.context(() => {
       gsap.from('.project-item-block', {
         scrollTrigger: { trigger: sectionRef.current, start: 'top 80%', toggleActions: 'play none none none' },

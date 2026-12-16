@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { prefersReducedMotion } from '../lib/motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Services.css';
 
@@ -49,7 +50,7 @@ export default function Services() {
 
   useLayoutEffect(() => {
     const isMobile = window.matchMedia('(max-width: 860px)').matches;
-    if (isMobile) return;
+    if (isMobile || prefersReducedMotion()) return undefined;
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray('.service-sticky-card');

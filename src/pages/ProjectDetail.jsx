@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import gsap from 'gsap';
+import { prefersReducedMotion } from '../lib/motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { getProject, projects } from '../data/projects';
 import { ProjectCover } from '../components/Projects';
@@ -31,7 +32,7 @@ export default function ProjectDetail() {
   usePageMeta(project ? project.title : 'Project not found', project ? project.tagline : 'This project does not exist.');
 
   useLayoutEffect(() => {
-    if (!project) return undefined;
+    if (!project || prefersReducedMotion()) return undefined;
     const ctx = gsap.context(() => {
       gsap.from('.cs-anim', { y: 28, opacity: 0, duration: 0.8, stagger: 0.07, ease: 'power3.out', clearProps: 'all' });
       gsap.utils.toArray('.cs-block').forEach((el) => {

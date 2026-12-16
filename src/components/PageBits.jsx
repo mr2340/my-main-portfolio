@@ -1,11 +1,13 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import gsap from 'gsap';
+import { prefersReducedMotion } from '../lib/motion';
 
 // Large page opener used on every inner page.
 export function PageHeader({ kicker, title, intro, toy = '/images/purple_sphere_5.png' }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
+    if (prefersReducedMotion()) return undefined;
     const ctx = gsap.context(() => {
       gsap.from('.page-header-anim', { y: 28, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', clearProps: 'all' });
       gsap.to('.page-header-toy', { y: -14, rotate: 8, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
