@@ -22,15 +22,11 @@ export default function Services({ heading = 'Services' }) {
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return undefined;
     const ctx = gsap.context(() => {
-      const rows = gsap.utils.toArray('.service-row');
-      rows.forEach((row, i) => {
-        if (i < rows.length - 1) {
-          gsap.to(row.querySelector('.service-row-inner'), {
-            opacity: 0, filter: 'blur(6px)', y: -30, ease: 'none',
-            scrollTrigger: { trigger: rows[i + 1], start: 'top 85%', end: 'top 35%', scrub: true },
-          });
-        }
-        gsap.to(row.querySelector('.service-toy img'), { rotate: 30, y: -40, ease: 'none', scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.utils.toArray('.service-row').forEach((row) => {
+        gsap.fromTo(row.querySelector('.service-toy img'), { rotate: -25, y: 30 }, {
+          rotate: 35, y: -50, ease: 'none',
+          scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
       });
     }, ref);
     return () => ctx.revert();
@@ -47,9 +43,11 @@ export default function Services({ heading = 'Services' }) {
                 <span className="service-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="service-title">{title}</h3>
               </div>
-              <p className="service-text">{text}</p>
+              <div className="service-body">
+                <p className="service-text">{text}</p>
+                <div className="service-toy" aria-hidden="true"><img src={`/images/${toy}`} alt="" /></div>
+              </div>
             </div>
-            <div className="service-toy" aria-hidden="true"><img src={`/images/${toy}`} alt="" /></div>
           </article>
         ))}
       </div>

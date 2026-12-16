@@ -11,7 +11,7 @@ export default function NotFound() {
       <span className="notfound-code">404</span>
       <h1 className="gh-heading">This page doesn’t exist</h1>
       <p className="gh-heading-sub">The link may be old, or the address mistyped.</p>
-      <div className="notfound-cta"><RingPill label="Back Home" icon="arrow-dl" to="/" /></div>
+      <div className="notfound-cta"><RingPill label="Back Home" icon="arrow-d" to="/" /></div>
     </section>
   );
 }

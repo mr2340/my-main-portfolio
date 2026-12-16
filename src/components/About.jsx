@@ -21,10 +21,10 @@ export default function About({ cta = true, id = 'about', heading = 'About Me' }
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray('.about-card');
       cards.forEach((card, i) => {
-        if (i === cards.length - 1) return;
-        gsap.to(card.querySelector('.about-card-frame'), {
-          scale: 0.94, opacity: 0.6, ease: 'none',
-          scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 30%', scrub: true },
+        if (i === 0) return;
+        gsap.fromTo(card.querySelector('.about-card-frame'), { rotate: i % 2 ? 3 : -3, y: 40 }, {
+          rotate: 0, y: 0, ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 180px', scrub: true },
         });
       });
     }, ref);
@@ -37,7 +37,7 @@ export default function About({ cta = true, id = 'about', heading = 'About Me' }
         <SectionHeading>{heading}</SectionHeading>
         <div className="about-stack">
           {aboutStory.map((text, i) => (
-            <div key={i} className="about-card" style={{ top: `${110 + i * 22}px` }}>
+            <div key={i} className="about-card" style={{ zIndex: i + 1 }}>
               <div className="gh-frame about-card-frame">
                 <img src="/images/purple_cube_10.png" alt="" className="about-peek about-peek-a" aria-hidden="true" />
                 <img src="/images/blue_pyramid_11.png" alt="" className="about-peek about-peek-b" aria-hidden="true" />

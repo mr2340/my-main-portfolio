@@ -63,7 +63,7 @@ export default function Projects({ items = allProjects, heading = 'Projects', sh
       </div>
       {showMore && (
         <div className="projects-more">
-          <RingPill label="View More" icon="arrow-dl" to="/projects" />
+          <RingPill label="View More" icon="arrow-d" to="/projects" />
         </div>
       )}
     </section>

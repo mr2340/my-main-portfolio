@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const icons = {
+  'arrow-d': <><line x1="12" y1="5" x2="12" y2="19" /><polyline points="19 12 12 19 5 12" /></>,
   'arrow-dl': <><line x1="17" y1="7" x2="7" y2="17" /><polyline points="17 17 7 17 7 7" /></>,
   'arrow-r': <><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></>,
   'arrow-ur': <><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></>,
@@ -9,7 +10,7 @@ const icons = {
   doc: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></>,
 };
 
-// White pill with a soft lavender ring; a black icon circle slides in on hover.
+// White pill with a soft lavender ring; a black icon circle flips in on hover.
 export function RingPill({ label, to, href, onClick, icon = 'arrow-r', size = 'lg', className = '' }) {
   const inner = (
     <>

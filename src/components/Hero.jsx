@@ -100,7 +100,7 @@ export default function Hero({ onOpenContact }) {
           <span>Open to remote roles & projects</span>
         </div>
 
-        <RingPill label="Let’s Work Together!" icon="arrow-dl" onClick={onOpenContact} className="hero-cta" />
+        <RingPill label="Let’s Work Together!" icon="arrow-d" onClick={onOpenContact} className="hero-cta" />
       </div>
     </section>
   );

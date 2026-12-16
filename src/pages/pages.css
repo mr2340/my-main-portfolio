@@ -32,6 +32,7 @@
 .principle-row { padding: 40px 0; border-top: 1px solid rgba(0,0,0,0.08); }
 .principle-row:first-child { border-top: 0; }
 .principle-row .service-row-inner { min-height: 0; }
+.principle-row .service-meta { position: relative; top: auto; }
 .material-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .material-frame { margin: 0; }
 .material-frame img { width: 100%; display: block; border-radius: 22px; }

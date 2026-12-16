@@ -23,16 +23,22 @@
   font-family: var(--font-display); font-weight: 700; white-space: nowrap;
   transition: padding 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 }
-.ring-pill-lg { font-size: clamp(19px, 1.75vw, 24px); padding: 20px 46px; min-height: 70px; }
+.ring-pill-lg { font-size: clamp(19px, 1.75vw, 24px); padding: 20px 56px; min-height: 70px; transition: padding 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
 .ring-pill-sm { font-size: 15px; font-weight: 500; padding: 10px 22px; min-height: 42px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); }
 .ring-pill-icon {
-  width: 0; height: 0; border-radius: 50%; background: #000; display: grid; place-items: center;
-  overflow: hidden; margin-left: 0; flex-shrink: 0;
-  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), height 0.45s cubic-bezier(0.16, 1, 0.3, 1), margin 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%; background: #000; display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
 }
-.ring-pill-icon svg { width: 40%; height: 40%; }
-.ring-pill-lg:hover, .ring-pill-lg:focus-visible { padding-right: 10px; }
-.ring-pill-lg:hover .ring-pill-icon, .ring-pill-lg:focus-visible .ring-pill-icon { width: 66px; height: 66px; margin-left: 30px; margin-right: -14px; }
+.ring-pill-icon svg { width: 40%; height: 40%; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+/* Large pill: at rest only a sliver of the black circle shows at the right edge.
+   On hover the pill widens, the circle flips open like a coin and the arrow turns to point down. */
+.ring-pill-lg .ring-pill-icon {
+  position: absolute; right: 4px; top: 50%; width: 64px; height: 64px; margin-top: -32px;
+  transform: translateX(28px) scaleX(0.14); transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ring-pill-lg .ring-pill-icon svg { transform: rotate(90deg); }
+.ring-pill-lg:hover, .ring-pill-lg:focus-visible { padding-left: 50px; padding-right: 100px; }
+.ring-pill-lg:hover .ring-pill-icon, .ring-pill-lg:focus-visible .ring-pill-icon { transform: translateX(0) scaleX(1); }
+.ring-pill-lg:hover .ring-pill-icon svg, .ring-pill-lg:focus-visible .ring-pill-icon svg { transform: rotate(0deg); }
 .ring-pill-sm .ring-pill-icon { width: 34px; height: 34px; margin-left: 14px; margin-right: -12px; }
 
 /* Need something more */
