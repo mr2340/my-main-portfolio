@@ -45,6 +45,8 @@ export default function ProjectDetail() {
   if (!project) return <NotFound />;
 
   const cs = project.caseStudy;
+  // Don't repeat the cover image in the evidence gallery.
+  const evidence = (cs?.media || []).filter((m) => m.src !== project.image);
   const idx = projects.indexOf(project);
   const next = projects[(idx + 1) % projects.length];
 
@@ -114,11 +116,11 @@ export default function ProjectDetail() {
             </section>
           )}
 
-          {cs?.media?.length > 0 && (
+          {evidence.length > 0 && (
             <section className="cs-block">
               <h2 className="cs-h2">Evidence</h2>
-              <div className={`cs-media ${cs.media.length > 1 ? 'is-grid' : ''}`}>
-                {cs.media.map((m) => (
+              <div className={`cs-media ${evidence.length > 1 ? 'is-grid' : ''}`}>
+                {evidence.map((m) => (
                   <figure key={m.src} className="cs-figure">
                     <img src={m.src} alt={m.caption} loading="lazy" decoding="async" />
                     <figcaption><strong>{m.kind}.</strong> {m.caption}</figcaption>
